@@ -52,6 +52,17 @@ far less.
 
 ## On the live sites
 
-The same levers apply, with owner-adjustable caps inside safe bounds set in code, and an owner page that
-shows the estimated AI cost per day and per feature. Learners who use their own AI account pay their own
-usage, so the site's cost for them is zero. The real limits are not published here.
+The live sites run no AI on their own account: that path is locked in code (see
+[03-ai-locks](03-ai-locks.md)), so the platform's AI cost is zero. The only AI in use is the learner's own,
+and the same levers now protect the learner's account instead:
+
+- **Fewer calls.** Code checks run first, and the AI gets only what is left.
+- **Smaller calls.** Hard limits on what goes in and what comes out of every task.
+- **Cheap models only** on a learner's key.
+- **Hard caps per way in**, per minute, day and month, counted on the server before the work, with a second
+  count in the learner's browser. The owner can move a cap only inside a safe range set in code.
+- **Warnings.** Before a key is saved, and before every task on it, the learner is told that an API key is
+  paid by use, can cost more than expected, and that they should check their billing and API usage.
+
+The real limits are not published here. A teaching version with invented numbers is in
+[`guards/own-ai`](../guards/own-ai/).

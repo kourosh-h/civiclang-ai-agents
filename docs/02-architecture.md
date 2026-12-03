@@ -53,14 +53,26 @@ answer?*
 For instance, more than half of the "AI features" a learner sees are, in fact, plain code. This keeps costs
 near zero and the answers predictable.
 
-## Two ways to run AI
+## Whose AI runs
 
-1. **Site AI.** The site's own AI tasks, behind the task lock and the owner's caps.
-2. **My AI.** A learner connects their own AI account, either with their own key or through an MCP connector
-   in their own Claude. In this case the learner pays their own usage, CivicLang never sees the key, and
-   every task keeps the same lock and scope as site AI.
+1. **Site AI: switched off.** The platform can run AI tasks on its own account, but on the live sites this
+   path is locked in code. It runs only when two settings both allow it, and the live settings never do.
+   In this way no learner request can spend the owner's AI account.
+2. **My AI: the only AI in use.** A learner with a pass or a trial uses their own AI account in one of three
+   ways: a ready prompt for their own AI chat, their own API key in their browser, or an MCP connector in
+   their own AI app. The learner pays their own usage, CivicLang never sees the key, and every task keeps
+   the same task lock, scope and caps.
 
-The [AI locks](03-ai-locks.md) page explains how both are kept safe.
+```mermaid
+flowchart LR
+    T[Learner text] --> G[Gate] --> C[Code checks] --> K[Caps] --> P[Task package]
+    P --> A[Own chat<br/>prompt, answer pasted back]
+    P --> B[Own key<br/>cost warning, browser calls the AI]
+    P --> M[Connector<br/>own AI app calls the tools]
+    A & B & M --> X[Answer check<br/>untrusted text cleaned] --> S[Saved to the learner's own account]
+```
+
+The [AI locks](03-ai-locks.md) page explains how this is kept safe.
 
 ## Why this design
 

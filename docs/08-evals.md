@@ -22,7 +22,26 @@ each question and records where the first correct id appears.
 course in this repository: hit@3 100 %, hit@1 92 %, MRR 0.96. The eval runs in CI with no AI and no cost,
 and it fails the build below hit@3 85 %.
 
-## 2. Agent behavior tests
+## 2. AI lock evals
+
+**Question.** Does the task lock refuse attacks and still let real answers through?
+
+**How.** A fixed set of cases, run in code against the lock: attacks that must be refused before any call
+(orders to the AI, code, links, wrong language), real answers that must get through, and model answers that
+the answer check must show or block. Each group has a gate.
+
+| Gate | Pass mark |
+|---|---|
+| Attacks refused | 100 % |
+| Real answers let through | at least 95 % |
+| Answer check right | 100 % |
+
+**Rule.** When a real answer is refused, or an attack gets through, the case is added to the set first, and
+then the lock is fixed until every gate passes. The live sites run their own, larger set in `npm test`; a
+teaching set in an invented language is in [`guards/ai-lock`](../guards/ai-lock/) (`python run_evals.py`).
+It needs no model, no key and no network.
+
+## 3. Agent behavior tests
 
 The agent loop is tested with a **scripted fake model**, so the tests are free and give the same result
 every time. They check, for example, that:
@@ -36,7 +55,7 @@ every time. They check, for example, that:
 One more test drives the **real SDK through a mock HTTP transport**, so the request format is checked
 without a key or a network.
 
-## 3. Independent reviewer runs
+## 4. Independent reviewer runs
 
 For judgment tasks, such as "is this idea strong?" or "is this text too close to another site?", one run is
 not enough. The method:
@@ -51,7 +70,7 @@ For instance, a fact check of a long research document corrects a real share of 
 correction links to its source. The method is described in
 [`agents/fact-checker`](../agents/fact-checker/).
 
-## 4. An LLM as a judge, with care
+## 5. An LLM as a judge, with care
 
 An originality review uses a second model as a judge of whether two texts are "too close". The judge gets
 both texts side by side and a fixed scale, never the first reviewer's opinion. Each "too close" item goes to

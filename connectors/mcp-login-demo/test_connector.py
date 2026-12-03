@@ -80,3 +80,58 @@ def test_write_cap_per_person():
     for w in ("a", "b"):
         call(store, "token-anna", "save_word", {"word": w})
     assert call(store, "token-anna", "save_word", {"word": "c"})[1] == {"error": "Your word list is full."}
+
+
+def test_tool_calls_are_capped_per_person_per_minute():
+    store = make_store()
+    store.max_calls_per_minute = 3
+    store.clock = lambda: 600.0
+    for _ in range(3):
+        assert call(store, "token-anna", "whoami")[0] is False
+    is_error, text = call(store, "token-anna", "whoami")
+    assert is_error and "Too many calls" in text
+    assert call(store, "token-ben", "whoami")[0] is False  # another person has their own count
+    store.clock = lambda: 660.0
+    assert call(store, "token-anna", "whoami")[0] is False  # a new minute opens again
+
+
+def test_a_new_password_signs_out_every_connected_app():
+    store = make_store()
+    assert call(store, "token-anna", "whoami")[0] is False
+    store.new_password("p1")
+    with pytest.raises(AccessDenied):
+        build_server(store, "token-anna")
+    assert call(store, "token-ben", "whoami")[0] is False
+
+
+def test_a_session_opened_before_the_new_password_stops_too():
+    store = make_store()
+
+    async def go():
+        async with Client(build_server(store, "token-anna")) as c:
+            first = await c.call_tool("whoami", {})
+            store.new_password("p1")
+            second = await c.call_tool("whoami", {})
+            return first.is_error, second.is_error
+    assert asyncio.run(go()) == (False, True)
+
+
+def test_a_changed_role_applies_at_once_in_an_open_session():
+    store = make_store()
+
+    async def go():
+        async with Client(build_server(store, "token-editor")) as c:
+            before = await c.call_tool("course_totals", {})
+            store.people["e1"] = Person("e1", "learner", frozenset())
+            after = await c.call_tool("course_totals", {})
+            return before.is_error, after.is_error
+    assert asyncio.run(go()) == (False, True)
+
+
+def test_old_minutes_are_not_kept():
+    store = make_store()
+    store.clock = lambda: 600.0
+    call(store, "token-anna", "whoami")
+    store.clock = lambda: 6000.0
+    call(store, "token-anna", "whoami")
+    assert all(minute == 100 for (_, minute) in store.calls)

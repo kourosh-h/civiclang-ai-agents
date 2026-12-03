@@ -53,9 +53,38 @@ per day. The owner can adjust the caps, however only inside safe bounds set in c
 
 ## The same locks for "My AI"
 
-When learners use their own AI account (their own key, or CivicLang as a connector inside their own Claude),
-the cost moves to them, but the locks stay. The connector offers a small set of tools, each with the same
-scope and pass checks as the site. CivicLang never sees the learner's key or their chats.
+When learners use their own AI account (their own key, their own AI chat, or CivicLang as a connector inside
+their own AI app), the cost moves to them, but the locks stay, and four more are added. A teaching version of
+all four, with invented numbers, is in [`guards/own-ai`](../guards/own-ai/).
+
+| Lock | What it does |
+|---|---|
+| No AI on the platform's account | The platform's own AI path is off unless two settings both allow it. The live settings never do. |
+| Who may use it | Only a pass or a trial, with a confirmed email. A free account is refused on every way in. |
+| Caps per way in | Own AI, connector, pasted answers and photos each have caps per minute, day and month (and hour for the connector), counted on the server before the work. Nobody is exempt, the owner included. |
+| AI text is untrusted | An answer from the learner's AI is checked like any AI answer: orders to an AI, links, code and hidden characters are dropped before saving. Words from one learner's AI never reach the list other learners see. |
+
+On the learner's side:
+
+- **A warning before a key is saved.** An API key is paid by use and the total can be higher than expected;
+  the platform is in its testing stage; the learner checks their billing and API usage and sets a spending
+  limit. The key is saved only after the learner ticks that they have read it.
+- **A pop-up before every task on a key**, with the same warning and the tasks left today. Nothing is sent to
+  the AI company until the learner confirms.
+- **A second count in the browser**, beside the server's caps, so a fault on the page cannot loop.
+- **Only small, cheap models** run on a learner's key.
+- **A page with their own use**: today and this month, on every way in.
+
+The connector adds its own: a sign-in code and a refresh token work once, the consent page names the app's
+address, failed sign-ins are limited, every tool call counts against a cap, and a new password signs out
+every connected app. CivicLang never sees the learner's key or their chats.
+
+An AI app may name itself by a web address instead of registering first. The connector then checks the
+address before it fetches anything (https, a public host name, no IP address or local name), follows no
+redirect, reads only a small document, and uses it only if it names the same address and lists safe return
+addresses. A teaching version is in [`connectors/mcp-login-demo/client_document.py`](../connectors/mcp-login-demo/client_document.py).
+If the site sits behind an access lock, only the connector's own paths are let through; see
+[`connectors/README.md`](../connectors/README.md).
 
 ## A checklist every new AI feature must pass
 
@@ -64,6 +93,9 @@ scope and pass checks as the site. CivicLang never sees the learner's key or the
 - [ ] The answer passes the answer check before it is shown.
 - [ ] Reads are scoped to the signed-in person, and the pass is checked.
 - [ ] The feature has token caps and counts toward the request and daily caps.
+- [ ] On a learner's own AI: the plan check, the caps per way in, and the cost warning are in place.
+- [ ] Text that comes back from any AI is treated as untrusted and cleaned before it is saved or shared.
+- [ ] Attacks and real answers for the feature are added to the eval set, and every gate passes.
 - [ ] Code does every part of the job it can, and the AI gets only the rest.
 
 This list is part of the [`data-safety-check`](../skills/data-safety-check/) skill, so every agent that

@@ -12,6 +12,7 @@ jobs:
         run: |
           pip install pytest "mcp>=2.3,<3"
           pytest -q guards workflows connectors owner-tools
+          python guards/ai-lock/run_evals.py
       - name: Helper agent
         working-directory: agents/helper-agent
         run: |

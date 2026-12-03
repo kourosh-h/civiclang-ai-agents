@@ -50,8 +50,10 @@ cannot remove a limit.
 
 ## "My AI" for learners
 
-Learners can bring their own AI account, with their own key or as a connector inside their own Claude. In
-this case the learner pays their own usage and the platform never sees the key. The connector's tools act
+Learners with a pass or a trial can bring their own AI account: a ready prompt for their own AI chat, their
+own key, or a connector inside their own AI app. A free account has no My AI. The learner pays their own
+usage and the platform never sees the key. Before a key is saved, and before every task on it, the learner
+sees a cost warning, and the My AI page shows their use today and this month on every way in. The connector's tools act
 only as that learner, open only what the learner's plan allows, and write only to that learner's own lists.
 A teaching version of such a connector is in `connectors/mcp-login-demo/`, and a teaching version of the
 numbers behind the owner pages is in `owner-tools/numbers/`.

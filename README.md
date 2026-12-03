@@ -9,20 +9,21 @@ code does all the work it can first, and a model gets only the part that needs l
 fixed job, a fixed budget and a check on its answer. The site code, the course and all learner data are private;
 the guards here are teaching versions with invented rules, and the helper agent runs on an invented demo course.
 
-![The word order machine turns a statement into a question; local preview of the Swedish site](screenshots/clips/word-order-machine.gif)
+![The Today page of the Swedish site, in a local preview with made-up data](screenshots/clips/today.gif)
 
 ## What the repository shows
 
 | Skill | How it is done here | Where |
 |---|---|---|
 | **MCP server** | Seven read-only tools over the course index, served over stdio to any MCP client | [`agents/helper-agent/`](agents/helper-agent/) |
-| **MCP connector with sign-in** | Identity from a hashed token, role and plan checks, data scoped to one person, capped writes | [`connectors/mcp-login-demo/`](connectors/mcp-login-demo/) |
+| **MCP connector with sign-in** | Identity from a hashed token, read again on every call; role and plan checks, data scoped to one person, capped calls and writes; a new password signs out every app; the app's identity is checked from its own web address | [`connectors/mcp-login-demo/`](connectors/mcp-login-demo/) |
 | **RAG** | BM25 retrieval over course passages, answers must cite them, a citation check after the model | [`agents/helper-agent/`](agents/helper-agent/), [`docs/01-concepts.md`](docs/01-concepts.md) |
 | **Tool calling** | A small model may call the MCP tools, at most two rounds, inside a cost cap | [`agents/helper-agent/`](agents/helper-agent/) |
 | **Multi-agent reviews** | Teacher, design, originality (finder and separate judge) and fact-check pipelines with fixed output formats | [`agents/`](agents/), [`docs/04-agent-team.md`](docs/04-agent-team.md) |
+| **Bring your own AI** | The learner's own AI account is the only AI path: open only for a pass or trial, capped per minute to month, its text treated as untrusted | [`guards/own-ai/`](guards/own-ai/), [`docs/03-ai-locks.md`](docs/03-ai-locks.md) |
 | **Identity and role locks** | Owner, editor, learner and viewer rights; every AI path has one job, one person and one budget | [`guards/ai-lock/`](guards/ai-lock/), [`docs/03-ai-locks.md`](docs/03-ai-locks.md) |
 | **Guards** | A privacy scan of every build and a learner-data check of every update | [`guards/`](guards/), [`docs/07-guards-and-qa.md`](docs/07-guards-and-qa.md) |
-| **Evals** | Retrieval eval in CI, agent tests with a scripted model, blind repeated scoring for judgment tasks | [`agents/helper-agent/evals/`](agents/helper-agent/evals/), [`docs/08-evals.md`](docs/08-evals.md) |
+| **Evals** | Retrieval eval and AI lock evals with gates in CI, agent tests with a scripted model, blind repeated scoring for judgment tasks | [`agents/helper-agent/evals/`](agents/helper-agent/evals/), [`guards/ai-lock/`](guards/ai-lock/), [`docs/08-evals.md`](docs/08-evals.md) |
 | **Cost control** | Code answers first; per-question and per-day caps; owner caps only inside bounds set in code | [`docs/09-cost-control.md`](docs/09-cost-control.md), [`owner-tools/numbers/`](owner-tools/numbers/) |
 | **Prototype to production** | Re-runnable patch folders, checks on two live sites, one deploy line run by the owner | [`workflows/example-patch/`](workflows/example-patch/), [`docs/06-patch-and-deploy.md`](docs/06-patch-and-deploy.md) |
 | **Skills for coding agents** | Site patch, safety check and deploy line, loaded when a task matches | [`skills/`](skills/), [`docs/05-skills.md`](docs/05-skills.md) |
@@ -36,8 +37,8 @@ Each folder has its own README with a short diagram.
 flowchart LR
     L([Learner]) --> S[Site<br/>code first]
     L --> A[Own AI app] -->|MCP| CN[Connector<br/>one person, one role]
-    S --> G{AI lock<br/>gate, prompt, check}
-    G --> M[Small model<br/>capped]
+    S --> G{AI lock<br/>gate, prompt, check,<br/>plan, caps}
+    G --> M[Learner's own AI<br/>key or connector]
     S --> H[Helper agent<br/>RAG + MCP tools]
     O([Owner]) --> I[Inkwell<br/>suggest, approve, undo]
     O --> N[Owner numbers<br/>dashboard, costs, reports]
@@ -57,11 +58,18 @@ per day.
 All pictures come from a local preview build of the Swedish site, with made-up learners and made-up numbers.
 The connector address is blurred. More pictures and their sizes are listed in `screenshots/README.md`.
 
-**Three looks** (Cypress, the default; Cypress and cream; Terminal window green):
+**Three looks** (Cypress and cream, the default; Cypress; Terminal window green). The Automatic look switches between the first two for day and night.
 
-| Cypress | Cypress and cream | Terminal window green |
+| Cypress and cream | Cypress | Terminal window green |
 |---|---|---|
-| ![Visual tools in the Cypress look](screenshots/themes/visual-tools-cypress.webp) | ![Visual tools in the Cypress and cream look](screenshots/themes/visual-tools-cypress-cream.webp) | ![Visual tools in the Terminal window green look](screenshots/themes/visual-tools-terminal-green.webp) |
+| ![Visual tools in the Cypress and cream look](screenshots/themes/visual-tools-cypress-cream.webp) | ![Visual tools in the Cypress look](screenshots/themes/visual-tools-cypress.webp) | ![Visual tools in the Terminal window green look](screenshots/themes/visual-tools-terminal-green.webp) |
+| ![The root page in the Cypress and cream look](screenshots/clips/root-page-cypress-cream.gif) The root page, in motion | | |
+
+**The course in motion:**
+
+| Course | One lesson: see and try, play, use it |
+|---|---|
+| ![Course](screenshots/clips/course.gif) | ![Lesson](screenshots/clips/lesson.gif) |
 
 **Visual tools in motion:**
 
@@ -74,7 +82,9 @@ The connector address is blurred. More pictures and their sizes are listed in `s
 | | |
 |---|---|
 | ![Games](screenshots/desktop/games.webp) Games | ![A statement turned into a question](screenshots/desktop/word-order-question.webp) Grammar practice: a statement turned into a question |
-| ![Course](screenshots/desktop/course.webp) Course | ![One lesson](screenshots/desktop/lesson.webp) One lesson |
+| ![Today](screenshots/desktop/today.webp) Today | ![Course](screenshots/desktop/course.webp) Course |
+| ![Course units](screenshots/desktop/course-unit-list.webp) Course units and lessons | ![One lesson](screenshots/desktop/lesson.webp) One lesson: see and try |
+| ![Lesson game step](screenshots/desktop/lesson-step-2.webp) Lesson step 2: play | ![Lesson use step](screenshots/desktop/lesson-step-3.webp) Lesson step 3: use it |
 | ![Word families](screenshots/desktop/word-families.webp) Word families | ![Grammar](screenshots/desktop/grammar.webp) Grammar topics |
 | ![My AI](screenshots/desktop/my-ai.webp) My AI | ![Inkwell studio](screenshots/desktop/inkwell-studio.webp) Inkwell owner studio |
 
@@ -83,12 +93,25 @@ The connector address is blurred. More pictures and their sizes are listed in `s
 | | | | |
 |---|---|---|---|
 | ![Word order on a tablet](screenshots/tablet/word-order.webp) | ![Lesson on a tablet](screenshots/tablet/lesson.webp) | ![Games on a phone](screenshots/phone/games.webp) | ![My AI on a phone](screenshots/phone/my-ai.webp) |
+| ![Today on a phone](screenshots/phone/today.webp) | ![Course on a phone](screenshots/phone/course.webp) | ![Lesson on a phone](screenshots/phone/lesson.webp) | ![Word order question on a phone](screenshots/phone/word-order-question.webp) |
 
 **Owner pages:**
 
 | | |
 |---|---|
 | ![Owner dashboard](screenshots/owner/owner-dashboard.webp) Dashboard | ![Reports and bookkeeping](screenshots/owner/reports-and-bookkeeping.webp) Reports and bookkeeping |
+
+**Inkwell owner studio** (the change history shows invented demo entries):
+
+| | |
+|---|---|
+| ![Editing the words on a page](screenshots/inkwell/edit-words-on-the-page.webp) Edit any text right on the page | ![Editing words in motion](screenshots/clips/inkwell-edit-words.gif) The same, in motion |
+| ![LaTeX pasted into the editor](screenshots/inkwell/latex-paste.webp) Paste LaTeX | ![LaTeX converted, with the live preview](screenshots/inkwell/latex-converted.webp) Converted, with the live preview |
+| ![Lesson editor](screenshots/inkwell/lesson-editor.webp) Lesson editor | ![Citizenship unit editor](screenshots/inkwell/citizenship-editor.webp) Citizenship unit editor |
+| ![Site pages and e-mails](screenshots/inkwell/site-pages.webp) Every site page, legal page and e-mail | ![Root page texts](screenshots/inkwell/root-page-texts.webp) Root page texts |
+| ![Changes, suggestions and undo](screenshots/inkwell/changes-and-undo.webp) Change tracking: suggestions, editions, undo | ![Studio team and roles](screenshots/inkwell/team-and-roles.webp) Team, roles and the activity log |
+| ![Import](screenshots/inkwell/import.webp) Import Word, LaTeX, Markdown or text | ![Course plan](screenshots/inkwell/course-plan.webp) Course plan |
+| ![Site designer](screenshots/desktop/inkwell-designer.webp) Site designer: menu, pages, sections | ![Studio home](screenshots/desktop/inkwell-studio.webp) Studio home and search |
 
 ## Files
 
@@ -117,13 +140,14 @@ The connector address is blurred. More pictures and their sizes are listed in `s
 │   ├── originality-reviewer/     BRIEF.md (finder and judge)
 │   └── fact-checker/             BRIEF.md (checkers and blind scorer)
 ├── connectors/
-│   └── mcp-login-demo/           MCP server with sign-in, roles, plans and per-person data
+│   └── mcp-login-demo/           MCP server with sign-in, roles, plans, per-person data and app identity checks
 ├── skills/
 │   ├── site-patch/               SKILL.md + templates
 │   ├── data-safety-check/        SKILL.md
 │   └── deploy-command/           SKILL.md
 ├── guards/
-│   ├── ai-lock/                  code gate, locked prompt, answer check
+│   ├── ai-lock/                  code gate, locked prompt, answer check, eval set
+│   ├── own-ai/                   own AI only, plan lock, caps, untrusted AI text
 │   ├── check-private/            privacy scan of a build
 │   └── data-guard/               learner-data check of an update
 ├── workflows/
@@ -135,6 +159,27 @@ The connector address is blurred. More pictures and their sizes are listed in `s
 ```
 
 Every folder has its own `README.md`.
+
+## Tech stack and versions
+
+The versions below are the ones the tests and the pictures were made with on 3 December 2026.
+
+| Part | Name | Version |
+|---|---|---|
+| Language | Python | 3.13.18 (CI runs 3.12; the package needs 3.11 or newer) |
+| Model API | anthropic (Python SDK) | 2.16.0 |
+| Model | Claude Haiku 5.5 (`claude-haiku-5-5`), the helper agent's default | 5.5 |
+| Tool protocol | mcp (Python SDK for the Model Context Protocol) | 2.3.0 |
+| Validation | pydantic | 2.14.4 |
+| Tests | pytest | 9.2.0 |
+| Retrieval | BM25, written in this repository | no library |
+| CI | GitHub Actions: `actions/checkout`, `actions/setup-python` | v4, v5 |
+| Diagrams | Mermaid, as rendered by GitHub | - |
+| Screenshots | Node.js, Playwright with Chromium, Pillow, FFmpeg | 22.23.5, 1.63.0, 13.0.0, 6.1.1 |
+| Documentation | Claude Opus 5.5 | 5.5 |
+
+The runtime, framework, database and hosting versions of the live sites are left out on purpose, since a
+version list of a live system tells an attacker which known issues to try.
 
 ## The helper agent
 
@@ -161,8 +206,8 @@ pytest -q guards workflows connectors owner-tools
 cd agents/helper-agent && pip install -e ".[dev]" && pytest -q && civiclang-helper index && civiclang-helper eval
 ```
 
-The first line runs 52 tests (guards 27, workflows 10, connector 8, owner numbers 7), and the helper agent
-has 30 more. The same steps run in CI on every push.
+The first line runs 107 tests (guards 53, workflows 10, connector 37, owner numbers 7), and the helper agent
+has 30 more. `python guards/ai-lock/run_evals.py` runs the AI lock eval set and fails when a gate is missed. The same steps run in CI on every push.
 
 ## References
 
@@ -180,3 +225,7 @@ View only, all rights reserved. See `LICENSE`.
 ## Author
 
 Kourosh Hasheminejad
+
+## Documentation
+
+The documentation in this repository was written with Claude Opus 5.5 (Anthropic) and reviewed by the author.

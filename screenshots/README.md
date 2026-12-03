@@ -7,11 +7,12 @@ double size), all as WebP. The clips are GIFs, 640 px wide.
 
 | Folder | What it holds |
 |---|---|
-| `themes/` | The visual tools page in the three looks: Cypress (the default), Cypress and cream, Terminal window green |
-| `desktop/` | Games, word order machine in question mode, verb group machine, grammar tuner, My AI and its guide, Inkwell studio and site designer, course, one lesson, word families, grammar topics |
+| `themes/` | The visual tools page in the three looks: Cypress and cream (the default), Cypress, Terminal window green; the root page in Cypress and cream |
+| `desktop/` | Today, course, course units, one lesson in its three steps, games, word order machine in question mode, verb group machine, grammar tuner, My AI and its guide, Inkwell studio and site designer, word families, grammar topics |
 | `tablet/` | Word order machine with an att-clause, one lesson, Inkwell studio |
-| `phone/` | Games, one lesson, My AI, word order machine in question mode, word families |
+| `phone/` | Root page, Today, course, games, one lesson, My AI, word order machine in question mode, word families |
+| `inkwell/` | Editing words right on a page, LaTeX paste and conversion, lesson and citizenship editors, site pages, root page texts, change tracking with suggestions and undo (invented demo entries), team and roles, import, course plan |
 | `owner/` | Owner dashboard, visitor numbers, reports and bookkeeping, trial codes |
-| `clips/` | Word order machine, verb group machine and grammar tuner in use |
+| `clips/` | Root page, Today page, editing words in Inkwell, course, one lesson, word order machine, verb group machine and grammar tuner in use |
 
 The looks are mixed across the pages on purpose, so each look can be seen on more than one kind of page.

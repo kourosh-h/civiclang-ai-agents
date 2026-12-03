@@ -51,6 +51,20 @@ Versions are the ones the tests ran with on 3 Dec 2026.
 | [typing_extensions](https://github.com/python/typing_extensions) | 4.16.0 | PSF-2.0 |
 | [uvicorn](https://uvicorn.dev/) | 0.55.0 | BSD-3-Clause |
 
+
+## Tools used only to make the screenshots
+
+These tools ran on the author's computer to take and convert the pictures. None of them is part of the
+repository or needed to run it.
+
+| Tool | Version | License |
+|---|---|---|
+| [Node.js](https://nodejs.org) | 22.23.5 | MIT |
+| [Playwright](https://playwright.dev) | 1.63.0 | Apache-2.0 |
+| [Chromium](https://www.chromium.org) | as bundled with Playwright | BSD-3-Clause and others |
+| [Pillow](https://python-pillow.org) | 13.0.0 | MIT-CMU (HPND) |
+| [FFmpeg](https://ffmpeg.org) | 6.1.1 | LGPL-2.1 or later (GPL for some builds) |
+
 ## Services and tools named in the docs
 
 | Item | License or terms | Where |

@@ -25,6 +25,14 @@ flowchart LR
 The word lists and patterns here are short and invented. The example task uses a made-up language, so it is
 not tied to a real course.
 
+## Evals
+
+`evals.json` holds attacks that must be refused, real answers that must get through, and model answers the
+check must show or block. `run_evals.py` scores the lock against three gates: attacks refused 100 %, real
+answers through at least 95 %, answer check right 100 %. When a case fails, add it to the set first, then
+fix the lock. No model, key or network is needed. See [docs/08-evals.md](../../docs/08-evals.md).
+
 ```bash
-pytest -q        # from this folder
+python run_evals.py   # scores and gates
+pytest -q             # from this folder, 17 tests (the evals run as a test too)
 ```
