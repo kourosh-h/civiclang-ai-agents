@@ -49,6 +49,6 @@ The same habits make agent work easy to hand over to people who do not code:
 - Every doc starts with a plain explanation and an example, then the detail.
 - The owner never runs a script by hand except one deploy line, with a note on what it does and how to
   check it is live.
-- The [Inkwell studio](../screenshots/10-inkwell-studio.webp) lets the owner edit content, approve
+- The [Inkwell studio](../screenshots/desktop/inkwell-studio.webp) lets the owner edit content, approve
   suggestions, publish and undo, without seeing code. As a result, the people who own the content also own
   their changes.
