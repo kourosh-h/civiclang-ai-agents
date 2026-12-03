@@ -11,6 +11,8 @@ the guards here are teaching versions with invented rules, and the helper agent 
 
 ![The Today page of the Swedish site, in a local preview with made-up data](screenshots/clips/today.gif)
 
+How the product was built, from idea to live sites, is in [`STORY.md`](STORY.md).
+
 ## What the repository shows
 
 | Skill | How it is done here | Where |
@@ -119,6 +121,7 @@ The connector address is blurred. More pictures and their sizes are listed in `s
 .
 ├── README.md                     this page
 ├── LICENSE                       view only, all rights reserved
+├── STORY.md                      how the product was built, step by step
 ├── SECURITY.md                   what is left out and how it was checked
 ├── THIRD-PARTY-LICENSES.md       packages and tools, with their licenses
 ├── .github/workflows/ci.yml      tests and the retrieval eval on every push
