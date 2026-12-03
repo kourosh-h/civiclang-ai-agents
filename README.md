@@ -22,7 +22,7 @@ How the product was built, from idea to live sites, is in [`STORY.md`](STORY.md)
 | **RAG** | BM25 retrieval over course passages, answers must cite them, a citation check after the model | [`agents/helper-agent/`](agents/helper-agent/), [`docs/01-concepts.md`](docs/01-concepts.md) |
 | **Tool calling** | A small model may call the MCP tools, at most two rounds, inside a cost cap | [`agents/helper-agent/`](agents/helper-agent/) |
 | **Multi-agent reviews** | Teacher, design, originality (finder and separate judge) and fact-check pipelines with fixed output formats | [`agents/`](agents/), [`docs/04-agent-team.md`](docs/04-agent-team.md) |
-| **Bring your own AI** | The learner's own AI account is the only AI path: open only for a pass or trial, capped per minute to month, its text treated as untrusted | [`guards/own-ai/`](guards/own-ai/), [`docs/03-ai-locks.md`](docs/03-ai-locks.md) |
+| **Bring your own AI** | The learner's own AI account is the only AI path (own chat with the answer pasted back, own key, or connector): open only for a pass or trial, capped per minute to month, its text treated as untrusted and checked field by field | [`guards/own-ai/`](guards/own-ai/), [`docs/03-ai-locks.md`](docs/03-ai-locks.md) |
 | **Identity and role locks** | Owner, editor, learner and viewer rights; every AI path has one job, one person and one budget | [`guards/ai-lock/`](guards/ai-lock/), [`docs/03-ai-locks.md`](docs/03-ai-locks.md) |
 | **Guards** | A privacy scan of every build and a learner-data check of every update | [`guards/`](guards/), [`docs/07-guards-and-qa.md`](docs/07-guards-and-qa.md) |
 | **Evals** | Retrieval eval and AI lock evals with gates in CI, agent tests with a scripted model, blind repeated scoring for judgment tasks | [`agents/helper-agent/evals/`](agents/helper-agent/evals/), [`guards/ai-lock/`](guards/ai-lock/), [`docs/08-evals.md`](docs/08-evals.md) |
@@ -58,7 +58,7 @@ per day.
 
 ## Screenshots
 
-All pictures come from a local preview build of the Swedish site, with made-up learners and made-up numbers.
+All pictures come from local builds of the Swedish site, with made-up learners and made-up numbers.
 The connector address is blurred. More pictures and their sizes are listed in `screenshots/README.md`.
 
 **Three looks** (Cypress and cream, the default; Cypress; Terminal window green). The Automatic look switches between the first two for day and night.
@@ -79,6 +79,23 @@ The connector address is blurred. More pictures and their sizes are listed in `s
 | Word order machine | Verb group machine | Grammar tuner |
 |---|---|---|
 | ![Word order machine](screenshots/clips/word-order-machine.gif) | ![Verb group machine](screenshots/clips/verb-machine.gif) | ![Grammar tuner](screenshots/clips/grammar-tuner.gif) |
+
+**My AI: the learner's own AI, the only AI path.** CivicLang runs no AI of its own. A learner with a pass or the
+trial picks one of three ways: a prompt for their own AI chat with the answer pasted back, their own key kept in the
+browser, or the connector inside their own Claude. The site does the code checks first, sends a locked prompt with
+hard limits, and checks every field of the answer before it shows anything. These pictures come from a local copy of
+the site code with a demo learner; the AI answers are written for the demo.
+
+![My sentences with My AI, in motion](screenshots/clips/my-sentences-with-my-ai.gif)
+
+| | |
+|---|---|
+| ![Ask in my chat](screenshots/my-ai/ways-ask-in-my-chat.webp) Way 1: ask in my own AI chat | ![My own AI key](screenshots/my-ai/ways-own-key.webp) Way 2: my own AI key, with the cost warning |
+| ![CivicLang in your Claude](screenshots/my-ai/ways-connector.webp) Way 3: CivicLang inside my own Claude (connector) | ![Choose your AI for this task](screenshots/my-ai/popup-choose-your-ai.webp) The pop-up when an AI task starts |
+| ![Connector steps in the pop-up](screenshots/my-ai/popup-connector.webp) Connector steps, right in the pop-up | ![Two steps](screenshots/my-ai/popup-two-steps.webp) Two steps: send the prompt, paste the answer back |
+| ![Paste the answer back](screenshots/my-ai/popup-paste-answer-back.webp) The answer box pasted back from the chat | ![Built-in checker](screenshots/my-ai/sentences-built-in-checker.webp) My sentences: the built-in checker first, step by step |
+| ![Result from your AI](screenshots/my-ai/sentences-your-ai-result.webp) The checked answer, labelled "Analysed by your AI" | ![How it is built](screenshots/my-ai/sentences-how-it-is-built.webp) The sentence taken apart, with the grammar rules to practise |
+| ![Words and other ways to say it](screenshots/my-ai/sentences-words-and-other-ways.webp) New words go to Memorize; other ways to say it | ![Ask the teacher](screenshots/my-ai/teacher-answer.webp) Ask the teacher, answered by the learner's own AI |
 
 **Desktop:**
 
@@ -171,7 +188,7 @@ save, and never puts anything online. Features and rules are in [`docs/11-inkwel
 │   └── suggest-publish/          suggest, approve, publish, undo
 ├── owner-tools/
 │   └── numbers/                  dashboard, AI costs, bookkeeping, safe caps
-└── screenshots/                  themes/, desktop/, tablet/, phone/, inkwell/, inkwell-mac/, owner/, clips/
+└── screenshots/                  themes/, desktop/, tablet/, phone/, my-ai/, inkwell/, inkwell-mac/, owner/, clips/
 ```
 
 Every folder has its own `README.md`.
