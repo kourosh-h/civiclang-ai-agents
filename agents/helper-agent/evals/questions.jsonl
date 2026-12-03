@@ -1,0 +1,26 @@
+{"q": "When does the verb come before the subject?", "expect": ["rule:G01"]}
+{"q": "Why is 'På lördag vi spelar fotboll' wrong?", "expect": ["rule:G01"]}
+{"q": "Where does inte go in an att-clause?", "expect": ["rule:G03", "writing:errors-negation"]}
+{"q": "How do I make a yes/no question?", "expect": ["rule:G14"]}
+{"q": "What is the difference between past and perfect tense?", "expect": ["rule:G11"]}
+{"q": "Strong verbs like springa sprang sprungit", "expect": ["rule:G13"]}
+{"q": "Do I need att after måste or kan?", "expect": ["rule:G06"]}
+{"q": "How do I talk about the future?", "expect": ["rule:G16"]}
+{"q": "How do I know if a noun is en or ett?", "expect": ["rule:G08"]}
+{"q": "How do adjectives agree with the noun?", "expect": ["rule:G15"]}
+{"q": "When do I use sin instead of hans?", "expect": ["rule:G12"]}
+{"q": "Prepositions of time: i, på, om", "expect": ["rule:G04", "writing:errors-prepositions"]}
+{"q": "Which linking words make my text flow?", "expect": ["rule:G10", "wskill:link"]}
+{"q": "Reflexive verbs like känna sig", "expect": ["rule:G05"]}
+{"q": "What are particle verbs?", "expect": ["rule:G02"]}
+{"q": "How is the passive formed?", "expect": ["rule:G09"]}
+{"q": "How do I ask politely, skulle du kunna?", "expect": ["rule:G07", "writing:PB04"]}
+{"q": "How long is the speaking test?", "expect": ["exam:speaking"]}
+{"q": "What tasks are in the writing test?", "expect": ["exam:writing", "guide:section-writing"]}
+{"q": "How many minutes is the reading test?", "expect": ["exam:reading"]}
+{"q": "How should I structure an informal message to a friend?", "expect": ["writing:TPL-I"]}
+{"q": "How do I write a formal complaint?", "expect": ["writing:TPL-F", "model:M2"]}
+{"q": "How do I start a message to a friend?", "expect": ["lesson:U01-3", "writing:TPL-I", "writing:PB01"]}
+{"q": "What if I run out of things to say in the speaking test?", "expect": ["speaking:strategies", "tip:T09", "know:level4s"]}
+{"q": "How do I pronounce å ä ö?", "expect": ["guide:pronunciation"]}
+{"q": "What should I bring on exam day?", "expect": ["guide:examday"]}

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "civiclang-helper-agent"
+version = "0.1.0"
+description = "A course helper agent for Swedish learners: RAG over course files, an MCP server with tools, and a cost-capped Claude agent."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=2.3,<3",
+    "anthropic>=2.14,<3",
+    "pydantic>=2.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+civiclang-helper = "helper_agent.cli:main"
+civiclang-helper-mcp = "helper_agent.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

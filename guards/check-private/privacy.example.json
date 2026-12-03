@@ -1,0 +1,11 @@
+{
+  "_note": "Invented example config. The production guard uses its own private lists.",
+  "blocked_files": ["notes.md", "agents.md", "*.secret", "*.bak", ".env*"],
+  "blocked_patterns": ["internal-only", "do not publish", "draft by agent"],
+  "private_names": ["Example Person", "Sample Owner"],
+  "creator_credit": "Created by Example Creator",
+  "allowed_only_on": {
+    "words": ["ExampleAI"],
+    "files": ["privacy.html", "credits.html"]
+  }
+}

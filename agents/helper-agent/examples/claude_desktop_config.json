@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "civiclang-helper": {
+      "command": "civiclang-helper-mcp",
+      "env": { "HELPER_INDEX_DIR": "/absolute/path/to/civiclang-helper-agent/data/index" }
+    }
+  }
+}

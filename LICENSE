@@ -1,0 +1,27 @@
+Copyright (c) 2026 Kourosh Hasheminejad. All rights reserved.
+
+VIEW-ONLY LICENCE
+
+This repository is published so that people can read it, for example to assess the author's work.
+
+You may:
+  - view and read the files in this repository on GitHub or in a local copy made only for reading;
+  - run the code and tests on your own computer only to evaluate the work, for example as part of
+    a hiring process.
+
+You may not, without written permission from the copyright holder:
+  - copy, modify, merge, publish, distribute, sublicense or sell any part of this repository;
+  - use any part of it in another product, service, course or repository;
+  - use the contents to train, fine-tune or evaluate machine-learning models, or include them in
+    datasets; text and data mining of this repository is expressly reserved.
+
+Forking on GitHub is allowed only as far as the GitHub Terms of Service require, and does not grant any
+of the rights listed above.
+
+Third-party packages named in THIRD-PARTY-LICENSES.md are not part of this license. They are used under
+their own licenses and are not included in this repository.
+
+THE CONTENTS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THE CONTENTS.
+
+This license is governed by the laws of Finland.
