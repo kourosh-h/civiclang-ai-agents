@@ -21,9 +21,13 @@ Connectors tab). Choose "+" or Add, then "Add custom connector".
 |---|---|
 | Server URL | The connector address, for example `https://learn.example.com/course/mcp` |
 | Name | The platform's name |
-| Sign-in method | OAuth |
+| Sign-in method | OAuth. Some versions of the AI app show "Auto" instead; Auto also works, because the connector's discovery documents lead the app to the same OAuth sign-in. |
 | OAuth client | Claude's own client (shown as "Claude's OAuth client (CIMD)" or "Use Claude's published identity"). The connector reads the app's details from its web address, see `client_document.py`. |
 | Add extra header | Leave empty. The connector never needs a key in a header. |
+
+In plain words: each learner connects their own AI app and account to their own platform account. The sign-in
+gives that app a token that reaches only that one account, and the platform has no AI account of its own for
+anyone to use.
 
 Then Add, Connect, sign in to the platform in the window that opens, and Allow. In a chat, turn it on under
 "+" and Connectors. On a phone, add it on the web or desktop first; it then shows in the phone app. A free
