@@ -17,7 +17,7 @@ jobs:
         with:
           node-version: "22"
       - name: AI filter
-        run: node --test guards/ai-filter/tests/filter.test.mjs
+        run: node --test guards/ai-filter/tests/filter.test.mjs guards/site-safety/tests/safety.test.mjs
       - name: Helper agent
         working-directory: agents/helper-agent
         run: |

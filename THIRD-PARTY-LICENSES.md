@@ -74,7 +74,7 @@ repository or needed to run it.
 
 ## Node.js for the AI filter tests
 
-The AI filter in `guards/ai-filter/` is plain JavaScript and its tests use the test runner built into
+The AI filter in `guards/ai-filter/` and the site safety layer in `guards/site-safety/` are plain JavaScript and its tests use the test runner built into
 [Node.js](https://nodejs.org) (MIT), version 22. No npm packages are installed.
 
 ## Inkwell for Mac

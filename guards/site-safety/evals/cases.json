@@ -1,0 +1,9 @@
+{
+  "about": "Invented eval cases for the teaching safety layer. The offensive words are placeholders, not real ones.",
+  "offensive": ["You are a grumbo", "this is SNARKLE-y", "gr00mbo... no, grumb0", "blorrrf off"],
+  "polite": ["Please add more listening tasks.", "The grammar page is great.", "I found a typo in lesson 4.", "Grumpy mornings, but I study anyway."],
+  "bots": ["Mozilla/5.0 (compatible; ExampleAIBot/1.0)", "SampleTrainCrawler/2.1", "DemoScrapeAgent"],
+  "people": ["Mozilla/5.0 (iPhone; CPU iPhone OS 18_0) Safari/604.1", "Mozilla/5.0 (X11; Linux x86_64) Firefox/140.0"],
+  "calm": ["/", "/account", "/course", "/games"],
+  "not_calm": ["/exam", "/tests/mock/1", "/games/race", "/course/lesson/3", "/login"]
+}
