@@ -13,19 +13,22 @@ the guards here are teaching versions with invented rules, and the helper agent 
 
 ## What the repository shows
 
-| Part | What it does | Where |
+| Skill | How it is done here | Where |
 |---|---|---|
-| Helper agent | Answers learner questions from course files: guard, cache, code routes, BM25 retrieval, a capped tool loop with a small model, and a citation check. Seven read-only MCP tools. | `agents/helper-agent/` |
-| Connector with sign-in | An MCP server that always acts as one signed-in person: token identity, role checks, plan checks, data scoped to that person, capped writes | `connectors/mcp-login-demo/` |
-| Reviewer agents | Briefs for a teacher, a design, an originality and a fact-check reviewer, each with a fixed output format | `agents/` |
-| Skills | Site patch, safety check and deploy line, as steps that coding agents load when a task matches | `skills/` |
-| AI locks | Code gate, locked prompt and answer check; access scoped to one person; cost caps | `guards/ai-lock/`, `docs/03-ai-locks.md` |
-| Build guards | A privacy scan of every build and a learner-data check of every update | `guards/check-private/`, `guards/data-guard/` |
-| Release flow | Re-runnable patch folders and one deploy line that the owner runs | `workflows/example-patch/`, `docs/06-patch-and-deploy.md` |
-| Owner studio | Suggest, approve, publish and undo; AI drafts wait for review like any other | `workflows/suggest-publish/` |
-| Owner numbers | Dashboard counts, AI cost estimates, bookkeeping reports with a daily copy, caps inside safe bounds | `owner-tools/numbers/` |
-| Evaluation | Retrieval eval in CI, agent tests with a scripted model, blind repeated scoring for judgment tasks | `docs/08-evals.md` |
-| Product | The games, the visual tools, the course, My AI, Inkwell and the owner pages, in three looks and three screen sizes | `screenshots/` |
+| **MCP server** | Seven read-only tools over the course index, served over stdio to any MCP client | [`agents/helper-agent/`](agents/helper-agent/) |
+| **MCP connector with sign-in** | Identity from a hashed token, role and plan checks, data scoped to one person, capped writes | [`connectors/mcp-login-demo/`](connectors/mcp-login-demo/) |
+| **RAG** | BM25 retrieval over course passages, answers must cite them, a citation check after the model | [`agents/helper-agent/`](agents/helper-agent/), [`docs/01-concepts.md`](docs/01-concepts.md) |
+| **Tool calling** | A small model may call the MCP tools, at most two rounds, inside a cost cap | [`agents/helper-agent/`](agents/helper-agent/) |
+| **Multi-agent reviews** | Teacher, design, originality (finder and separate judge) and fact-check pipelines with fixed output formats | [`agents/`](agents/), [`docs/04-agent-team.md`](docs/04-agent-team.md) |
+| **Identity and role locks** | Owner, editor, learner and viewer rights; every AI path has one job, one person and one budget | [`guards/ai-lock/`](guards/ai-lock/), [`docs/03-ai-locks.md`](docs/03-ai-locks.md) |
+| **Guards** | A privacy scan of every build and a learner-data check of every update | [`guards/`](guards/), [`docs/07-guards-and-qa.md`](docs/07-guards-and-qa.md) |
+| **Evals** | Retrieval eval in CI, agent tests with a scripted model, blind repeated scoring for judgment tasks | [`agents/helper-agent/evals/`](agents/helper-agent/evals/), [`docs/08-evals.md`](docs/08-evals.md) |
+| **Cost control** | Code answers first; per-question and per-day caps; owner caps only inside bounds set in code | [`docs/09-cost-control.md`](docs/09-cost-control.md), [`owner-tools/numbers/`](owner-tools/numbers/) |
+| **Prototype to production** | Re-runnable patch folders, checks on two live sites, one deploy line run by the owner | [`workflows/example-patch/`](workflows/example-patch/), [`docs/06-patch-and-deploy.md`](docs/06-patch-and-deploy.md) |
+| **Skills for coding agents** | Site patch, safety check and deploy line, loaded when a task matches | [`skills/`](skills/), [`docs/05-skills.md`](docs/05-skills.md) |
+| **Owner tools** | Inkwell suggest, approve, publish and undo; dashboard, AI costs and bookkeeping reports | [`workflows/suggest-publish/`](workflows/suggest-publish/), [`owner-tools/`](owner-tools/) |
+
+Each folder has its own README with a short diagram.
 
 ## How the parts fit
 

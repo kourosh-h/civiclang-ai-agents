@@ -5,6 +5,19 @@ connector always acts as one signed-in person: the sign-in token decides who tha
 they have, each tool checks the role, and each read or write is limited to that person's own data. The
 people, tokens, lessons and tools are invented; the production connector has its own sign-in flow and tools.
 
+## How a call flows
+
+```mermaid
+flowchart LR
+    A[AI app] -->|token| S[Sign-in<br/>hash + constant-time compare]
+    S -->|one person, one role| T{Tool}
+    T --> R[Role check]
+    T --> P[Plan check]
+    T --> Q[Own data only]
+    T --> L[Size and write caps]
+    R & P & Q & L --> O[Result or a plain refusal]
+```
+
 ## What is checked
 
 | Lock | How | Test |

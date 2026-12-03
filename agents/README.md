@@ -22,3 +22,14 @@ the exact instructions given to a model, with a short example of the output on i
 
 How the briefs are used, and how their results are checked, is described in
 [docs/04-agent-team.md](../docs/04-agent-team.md).
+
+## How the agents are used
+
+```mermaid
+flowchart LR
+    W[Work to check] --> B[Brief<br/>role, input, rules, output format]
+    B --> A1[Agent 1] & A2[Agent 2] & A3[Agent ...]
+    A1 & A2 & A3 --> C[Code joins the answers<br/>into one table]
+    C --> J[Separate judge or<br/>blind second run]
+    J --> O([Owner decides])
+```

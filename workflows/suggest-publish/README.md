@@ -15,6 +15,15 @@ Roles, names and texts are invented.
 | Undo of the first edition restores the shipped text | `test_undo_of_the_first_edition_restores_the_shipped_text` |
 | Unknown keys and oversized texts are refused | `test_limits_on_suggestions` |
 
+## The flow
+
+```mermaid
+flowchart LR
+    E[Editor or AI helper] -->|suggest| Q[(Waiting)]
+    Q -->|owner approves| P[Edition n<br/>live at once]
+    P -->|undo| U[Edition n+1<br/>earlier text again]
+```
+
 ## Files
 
 - `editions.py`: the studio, the roles, suggestions and editions.

@@ -27,3 +27,13 @@ python apply.py demo-sites/site-a demo-sites/site-b   # changes the demo files i
 
 The tests show the three rules of a patch: one patch fits two drifted sites, running it twice changes
 nothing, and a missing anchor leaves that site untouched.
+
+## How a patch runs
+
+```mermaid
+flowchart LR
+    P[apply.py] --> C{Every anchor<br/>found once?}
+    C -- no --> S[Stop, nothing written]
+    C -- yes --> W[Write all edits + marker]
+    W --> R[Run again: marker found,<br/>nothing changes]
+```

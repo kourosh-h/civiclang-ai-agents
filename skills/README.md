@@ -12,6 +12,16 @@ for the idea and how the skills work together.
 
 These are the public versions: real paths, commands and rule lists are left out on purpose.
 
+## How a skill loads
+
+```mermaid
+flowchart LR
+    T[Task] --> D{Matches a<br/>skill description?}
+    D -- yes --> L[Load SKILL.md<br/>exact steps]
+    D -- no --> N[Work without it]
+    L --> R[Report results<br/>in the same shape]
+```
+
 ## Use them
 
 **Claude Code:** link or copy the folders into `.claude/skills/` in your project.

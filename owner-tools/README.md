@@ -19,6 +19,14 @@ version of the numbers; the edit flow of the studio is in
 
 All screenshots come from a local preview build with made-up learners and made-up numbers.
 
+```mermaid
+flowchart LR
+    O([Owner]) --> I[Inkwell<br/>content]
+    O --> N[Numbers<br/>dashboard, costs, reports]
+    O --> K[AI caps<br/>inside code bounds]
+    X[Code] -. out of reach .- O
+```
+
 ## Files
 
 - `numbers/`: dashboard counts, AI cost estimates, bookkeeping reports, the daily copy and safe caps, with
