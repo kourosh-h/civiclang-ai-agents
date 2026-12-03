@@ -70,7 +70,12 @@ repository or needed to run it.
 | Item | License or terms | Where |
 |---|---|---|
 | [Mermaid](https://github.com/mermaid-js/mermaid) diagrams | MIT, rendered by GitHub | docs |
-| [GitHub Actions](https://docs.github.com/actions) `actions/checkout`, `actions/setup-python` | MIT | `.github/workflows/ci.yml` |
+| [GitHub Actions](https://docs.github.com/actions) `actions/checkout`, `actions/setup-python`, `actions/setup-node` | MIT | `.github/workflows/ci.yml` |
+
+## Node.js for the AI filter tests
+
+The AI filter in `guards/ai-filter/` is plain JavaScript and its tests use the test runner built into
+[Node.js](https://nodejs.org) (MIT), version 22. No npm packages are installed.
 
 ## Inkwell for Mac
 

@@ -13,6 +13,11 @@ jobs:
           pip install pytest "mcp>=2.3,<3"
           pytest -q guards workflows connectors owner-tools
           python guards/ai-lock/run_evals.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: AI filter
+        run: node --test guards/ai-filter/tests/filter.test.mjs
       - name: Helper agent
         working-directory: agents/helper-agent
         run: |

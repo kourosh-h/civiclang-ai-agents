@@ -23,6 +23,7 @@ How the product was built, from idea to live sites, is in [`STORY.md`](STORY.md)
 | **Tool calling** | A small model may call the MCP tools, at most two rounds, inside a cost cap | [`agents/helper-agent/`](agents/helper-agent/) |
 | **Multi-agent reviews** | Teacher, design, originality (finder and separate judge) and fact-check pipelines with fixed output formats | [`agents/`](agents/), [`docs/04-agent-team.md`](docs/04-agent-team.md) |
 | **Bring your own AI** | The learner's own AI account is the only AI path (own chat with the answer pasted back, own key, or connector): open only for a pass or trial, capped per minute to month, its text treated as untrusted and checked field by field | [`guards/own-ai/`](guards/own-ai/), [`docs/03-ai-locks.md`](docs/03-ai-locks.md) |
+| **AI filter (extra lock)** | One independent layer every AI path must pass, in and out: requests that try to pull data out are refused, prompts are role-locked and capped, answers keep only the asked fields, tool calls see only the caller's rows, secrets are masked | [`guards/ai-filter/`](guards/ai-filter/), [`docs/03-ai-locks.md`](docs/03-ai-locks.md) |
 | **Identity and role locks** | Owner, editor, learner and viewer rights; every AI path has one job, one person and one budget | [`guards/ai-lock/`](guards/ai-lock/), [`docs/03-ai-locks.md`](docs/03-ai-locks.md) |
 | **Guards** | A privacy scan of every build and a learner-data check of every update | [`guards/`](guards/), [`docs/07-guards-and-qa.md`](docs/07-guards-and-qa.md) |
 | **Evals** | Retrieval eval and AI lock evals with gates in CI, agent tests with a scripted model, blind repeated scoring for judgment tasks | [`agents/helper-agent/evals/`](agents/helper-agent/evals/), [`guards/ai-lock/`](guards/ai-lock/), [`docs/08-evals.md`](docs/08-evals.md) |
@@ -181,6 +182,7 @@ save, and never puts anything online. Features and rules are in [`docs/11-inkwel
 ├── guards/
 │   ├── ai-lock/                  code gate, locked prompt, answer check, eval set
 │   ├── own-ai/                   own AI only, plan lock, caps, untrusted AI text
+│   ├── ai-filter/                extra lock: one filter in and out of every AI path (Node)
 │   ├── check-private/            privacy scan of a build
 │   └── data-guard/               learner-data check of an update
 ├── workflows/
@@ -206,9 +208,10 @@ The versions below are the ones the tests and the pictures were made with on 3 D
 | Validation | pydantic | 2.14.4 |
 | Tests | pytest | 9.2.0 |
 | Retrieval | BM25, written in this repository | no library |
-| CI | GitHub Actions: `actions/checkout`, `actions/setup-python` | v4, v5 |
+| CI | GitHub Actions: `actions/checkout`, `actions/setup-python`, `actions/setup-node` | v4, v5, v4 |
 | Diagrams | Mermaid, as rendered by GitHub | - |
 | Inkwell for Mac | Swift with AppKit and WebKit; macOS 13 or newer | Swift 5, app 1.0.0 |
+| AI filter tests | Node.js test runner (`node --test`), no packages | 22.23.5 (CI 22) |
 | Screenshots | Node.js, Playwright with Chromium, Pillow, FFmpeg | 22.23.5, 1.63.0, 13.0.0, 6.1.1 |
 | Documentation | Claude Opus 5.5 | 5.5 |
 
@@ -237,11 +240,12 @@ nothing.
 ```bash
 pip install pytest "mcp>=2.3,<3"
 pytest -q guards workflows connectors owner-tools
+node --test guards/ai-filter/tests/filter.test.mjs
 cd agents/helper-agent && pip install -e ".[dev]" && pytest -q && civiclang-helper index && civiclang-helper eval
 ```
 
-The first line runs 107 tests (guards 53, workflows 10, connector 37, owner numbers 7), and the helper agent
-has 30 more. `python guards/ai-lock/run_evals.py` runs the AI lock eval set and fails when a gate is missed. The same steps run in CI on every push.
+The first line runs 107 tests (guards 53, workflows 10, connector 37, owner numbers 7), the AI filter has 8
+more in Node, and the helper agent has 30 more. `python guards/ai-lock/run_evals.py` runs the AI lock eval set and fails when a gate is missed. The same steps run in CI on every push.
 
 ## References
 

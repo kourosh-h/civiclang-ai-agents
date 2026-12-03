@@ -57,6 +57,17 @@ When learners use their own AI account (their own key, their own AI chat, or Civ
 their own AI app), the cost moves to them, but the locks stay, and four more are added. A teaching version of
 all four, with invented numbers, is in [`guards/own-ai`](../guards/own-ai/).
 
+## An extra lock: one filter in and out
+
+On top of the locks above, every AI path passes one independent filter module, so no feature can skip it.
+It has four gates: the learner's words before a prompt is built (requests that try to pull data, keys or rules
+out of the app are refused), the whole prompt before it leaves (role lock, size cap, secrets masked), the AI
+answer before it is shown or saved (only the fields the task asked for, no echo of the rules, secrets masked),
+and every tool call from a connected AI app (clean arguments, only the caller's own rows). Learners see only
+calm, plain messages that never explain how the filter works. A test in the live code fails if an AI path goes
+round the filter. A teaching version with invented rules, tests and eval cases is in
+[`guards/ai-filter`](../guards/ai-filter/).
+
 | Lock | What it does |
 |---|---|
 | No AI on the platform's account | The platform's own AI path is off unless two settings both allow it. The live settings never do. |

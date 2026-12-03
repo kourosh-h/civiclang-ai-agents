@@ -13,6 +13,7 @@ every deploy.
 | **Privacy guard** | What the site serves | Scans every built file for agent notes, project files, authorship marks, private names and AI brand words outside the pages that must name them. Any hit stops the build. | [`guards/check-private`](../guards/check-private/) |
 | **Learner-data guard** | Learners' progress, notes, lists and passes | Compares the stable ids that learner data points to (lessons, cards, storage keys) with a saved snapshot. If an id disappears or changes meaning, the deploy stops. Database changes may only add. | [`guards/data-guard`](../guards/data-guard/) |
 | **AI task lock** | Every AI path | Code gate, locked prompt, answer check (see [03-ai-locks](03-ai-locks.md)) | [`guards/ai-lock`](../guards/ai-lock/) |
+| **AI filter** | Every AI path, in and out | Data-pull requests refused, prompt role lock and cap, answer shape check, tool calls scoped to the caller, secrets masked | [`guards/ai-filter`](../guards/ai-filter/) |
 
 The teaching versions use invented rules and data. They show the method, not the real lists.
 
