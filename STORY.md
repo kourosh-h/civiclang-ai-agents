@@ -16,6 +16,7 @@ This page lists the main steps and the decisions behind them. The technical deta
 | 1 to 2 Dec | Both sites live; learner-data guard on every update; privacy scan on every build; reports for the owner | An update may add data, never lose or mix it |
 | 2 to 3 Dec | Inkwell, the owner studio: suggest, approve, publish and undo for every text, page and lesson | The owner runs the platform without touching code, and nothing is ever lost |
 | 3 Dec | Originality audit against other sites and fixes; own looks and icons; licenses listed on a sources page | Only original material; every outside tool is checked and cited |
+| 3 Dec | Inkwell for Mac: the same editor as a desktop app, with review before save and a locked backup before every save | Larger edits are made and checked on the owner's computer; going live stays one separate step |
 | 3 Dec | My AI: the learner's own AI app or key is the only AI path; the platform's own AI account is switched off | The learner controls and pays for their AI use; the platform holds no AI account anyone could misuse |
 
 ## What stayed the same throughout
@@ -31,5 +32,5 @@ This page lists the main steps and the decisions behind them. The technical deta
 ## Where it stands
 
 Two sites are live: Swedish and Finnish, each with a course from the first lesson to test level, citizenship
-test practice, games and visual tools, an owner studio and owner reports. This repository shows the AI
+test practice, games and visual tools, an owner studio online and on the Mac, and owner reports. This repository shows the AI
 engineering parts as teaching versions; the product code and the course stay private.

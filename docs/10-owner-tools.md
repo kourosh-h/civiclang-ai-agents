@@ -27,7 +27,8 @@ flowchart LR
 | Roles | Owner, editor and viewer rights, set per person. Data access is a separate right. |
 | Design | Menu order, page sections and the look are changed from the studio, with the same publish and undo. |
 
-A teaching version of this flow, with tests, is in `workflows/suggest-publish/`.
+A teaching version of this flow, with tests, is in `workflows/suggest-publish/`. Inkwell also runs as a
+Mac app for larger edits before an update; see [11-inkwell.md](11-inkwell.md).
 
 ## AI inside the studio
 

@@ -69,9 +69,18 @@ repository or needed to run it.
 
 | Item | License or terms | Where |
 |---|---|---|
-| [Shields.io](https://shields.io) badges | CC0 (service), images served by shields.io | `README.md` header |
 | [Mermaid](https://github.com/mermaid-js/mermaid) diagrams | MIT, rendered by GitHub | docs |
 | [GitHub Actions](https://docs.github.com/actions) `actions/checkout`, `actions/setup-python` | MIT | `.github/workflows/ci.yml` |
+
+## Inkwell for Mac
+
+The Mac app's code is not in this repository. It uses only the parts below besides its own code.
+
+| Item | Version | License |
+|---|---|---|
+| Swift, AppKit, WebKit, Security (Keychain) | Swift 5, macOS 13 or newer | Part of macOS and Xcode, under Apple's terms |
+| [Young Serif](https://github.com/noirblancrouge/YoungSerif) font | as shipped in the app | SIL Open Font License 1.1 |
+| [Public Sans](https://github.com/uswds/public-sans) font | as shipped in the app | SIL Open Font License 1.1 |
 
 ## Screenshots
 

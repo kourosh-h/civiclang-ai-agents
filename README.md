@@ -30,6 +30,7 @@ How the product was built, from idea to live sites, is in [`STORY.md`](STORY.md)
 | **Prototype to production** | Re-runnable patch folders, checks on two live sites, one deploy line run by the owner | [`workflows/example-patch/`](workflows/example-patch/), [`docs/06-patch-and-deploy.md`](docs/06-patch-and-deploy.md) |
 | **Skills for coding agents** | Site patch, safety check and deploy line, loaded when a task matches | [`skills/`](skills/), [`docs/05-skills.md`](docs/05-skills.md) |
 | **Owner tools** | Inkwell suggest, approve, publish and undo; dashboard, AI costs and bookkeeping reports | [`workflows/suggest-publish/`](workflows/suggest-publish/), [`owner-tools/`](owner-tools/) |
+| **Inkwell, online and on the Mac** | One editor in two forms: inside the live sites, and a Mac app with review before save, a locked backup before every save and the owner's own AI | [`docs/11-inkwell.md`](docs/11-inkwell.md) |
 
 Each folder has its own README with a short diagram.
 
@@ -115,6 +116,17 @@ The connector address is blurred. More pictures and their sizes are listed in `s
 | ![Import](screenshots/inkwell/import.webp) Import Word, LaTeX, Markdown or text | ![Course plan](screenshots/inkwell/course-plan.webp) Course plan |
 | ![Site designer](screenshots/desktop/inkwell-designer.webp) Site designer: menu, pages, sections | ![Studio home](screenshots/desktop/inkwell-studio.webp) Studio home and search |
 
+**Inkwell for Mac** (version 1.0.0; a test copy of the sites, invented edits and a demo AI answer). The same
+editor as a desktop app: it edits the course and page files on the Mac, keeps a locked backup before every
+save, and never puts anything online. Features and rules are in [`docs/11-inkwell.md`](docs/11-inkwell.md).
+
+| | |
+|---|---|
+| ![Choose a site](screenshots/inkwell-mac/choose-a-site.webp) Choose a site: only course files and site pages open | ![Edit texts with My AI](screenshots/inkwell-mac/edit-texts-with-my-ai.webp) A page as a list of its texts, with the My AI panel |
+| ![Review before save](screenshots/inkwell-mac/review-before-save.webp) Review before save: every change, old and new | ![Saved with a locked backup](screenshots/inkwell-mac/saved-with-locked-backup.webp) Saved, with a locked backup first |
+| ![History and backups](screenshots/inkwell-mac/history-and-backups.webp) History: open, compare or use an earlier version | ![Search everything](screenshots/inkwell-mac/search-everything.webp) One search over every lesson, word and page |
+| ![Settings](screenshots/inkwell-mac/settings.webp) Settings: folders, and My AI by Mac login, own key or off | |
+
 ## Files
 
 ```
@@ -125,7 +137,7 @@ The connector address is blurred. More pictures and their sizes are listed in `s
 ├── SECURITY.md                   what is left out and how it was checked
 ├── THIRD-PARTY-LICENSES.md       packages and tools, with their licenses
 ├── .github/workflows/ci.yml      tests and the retrieval eval on every push
-├── docs/                         ten short pages, one idea each
+├── docs/                         eleven short pages, one idea each
 │   ├── 01-concepts.md            LLM, agent, tool, MCP, RAG, guardrail, skill, eval
 │   ├── 02-architecture.md        code first, AI last
 │   ├── 03-ai-locks.md            one job, one person, one budget
@@ -135,7 +147,8 @@ The connector address is blurred. More pictures and their sizes are listed in `s
 │   ├── 07-guards-and-qa.md       checks on every build
 │   ├── 08-evals.md               measuring agents
 │   ├── 09-cost-control.md        small, capped and mostly free
-│   └── 10-owner-tools.md         Inkwell, numbers, My AI
+│   ├── 10-owner-tools.md         Inkwell, numbers, My AI
+│   └── 11-inkwell.md             Inkwell online and the Inkwell Mac app
 ├── agents/
 │   ├── helper-agent/             RAG + MCP server + capped agent, Python package with tests and eval
 │   ├── teacher-reviewer/         BRIEF.md
@@ -158,7 +171,7 @@ The connector address is blurred. More pictures and their sizes are listed in `s
 │   └── suggest-publish/          suggest, approve, publish, undo
 ├── owner-tools/
 │   └── numbers/                  dashboard, AI costs, bookkeeping, safe caps
-└── screenshots/                  themes/, desktop/, tablet/, phone/, owner/, clips/
+└── screenshots/                  themes/, desktop/, tablet/, phone/, inkwell/, inkwell-mac/, owner/, clips/
 ```
 
 Every folder has its own `README.md`.
@@ -178,6 +191,7 @@ The versions below are the ones the tests and the pictures were made with on 3 D
 | Retrieval | BM25, written in this repository | no library |
 | CI | GitHub Actions: `actions/checkout`, `actions/setup-python` | v4, v5 |
 | Diagrams | Mermaid, as rendered by GitHub | - |
+| Inkwell for Mac | Swift with AppKit and WebKit; macOS 13 or newer | Swift 5, app 1.0.0 |
 | Screenshots | Node.js, Playwright with Chromium, Pillow, FFmpeg | 22.23.5, 1.63.0, 13.0.0, 6.1.1 |
 | Documentation | Claude Opus 5.5 | 5.5 |
 

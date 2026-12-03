@@ -1,6 +1,6 @@
 # Docs
 
-Ten short pages. Each one explains one idea: what it is, why it matters, how CivicLang does it, and an
+Eleven short pages. Each one explains one idea: what it is, why it matters, how CivicLang does it, and an
 example.
 
 | # | Page | One line |
@@ -15,3 +15,4 @@ example.
 | 08 | [Evals](08-evals.md) | Measuring retrieval, agent behavior and judgment tasks |
 | 09 | [Cost control](09-cost-control.md) | Small, capped and mostly free |
 | 10 | [Owner tools](10-owner-tools.md) | Inkwell suggest and publish, reports, AI costs, My AI |
+| 11 | [Inkwell, online and on the Mac](11-inkwell.md) | The owner's editor in the sites and as a Mac app, with backups and review |
