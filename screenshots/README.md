@@ -16,7 +16,7 @@ double size), all as WebP. The clips are GIFs, 640 px wide.
 | `inkwell/` | Editing words right on a page, LaTeX paste and conversion, lesson and citizenship editors, site pages, root page texts, change tracking with suggestions and undo, team and roles, import, course plan |
 | `inkwell-mac/` | The Inkwell Mac app 1.1.0 on a test copy of the sites, 1440 × 900: choose a site (Swedish, Finnish or the root site), a page as texts with the My AI panel (demo answer), review before save, saved with a locked backup, history, search, settings, the root site's front page |
 | `owner/` | Owner dashboard, visitor numbers, reports and bookkeeping, trial codes |
-| `root-page/` | Every picture and clip shown on the root page today (40; clips as 640 px GIFs): Today, citizenship practice, My AI, the built-in checker, word order, grammar, word families, games, model texts, tips, memorizing, the writing check, and pages in many of the site's looks, on both paths |
+| `root-page/` | Every picture and clip shown on the root page today (42; clips as 640 px GIFs): Today, citizenship practice, My AI, the built-in checker, word order, grammar, word families, games, model texts, tips, memorizing, the writing check, and pages in many of the site's looks, on both paths |
 | `clips/` | My sentences with My AI (write, check, send to your own AI, paste back, result), root page, Today page, editing words in Inkwell, course, one lesson, word order machine, verb group machine and grammar tuner in use |
 
 The looks are mixed across the pages on purpose, so each look can be seen on more than one kind of page.
@@ -37,7 +37,7 @@ The connector address is blurred. Folders and sizes are listed above.
 
 | Course | One lesson: see and try, play, use it |
 |---|---|
-| ![Course](clips/course.gif) | ![Lesson](clips/lesson.gif) |
+| ![Course](clips/course.gif) | ![Lesson 1.15, The verb always comes second: cards, a quick try, the See it move card, Play and Use it](clips/lesson.gif) |
 
 **Visual tools in motion:**
 
@@ -114,6 +114,7 @@ In motion:
 
 | | |
 |---|---|
+| ![A Swedish lesson step by step: lesson 1.15, the rule cards, a quick try, the See it move word order machine card, a Play question and a short text checked](root-page/sv-lesson.gif) A lesson, step by step: Swedish lesson 1.15 | ![A Finnish lesson step by step: lesson 3.3, the rule cards with the endings, the ending tuner, a Play question and a short text checked](root-page/fi-lesson.gif) A lesson, step by step: Finnish lesson 3.3 |
 | ![The Finnish word family of työ is scrolled through its words and forms](root-page/fi-family.gif) The Finnish word family of työ is scrolled through its words and forms | ![The word order race game on the Finnish path](root-page/fi-game.gif) The word order race game on the Finnish path |
 | ![A mixed English and Finnish sentence is corrected step by step on the Finnish path](root-page/fi-sentences.gif) A mixed English and Finnish sentence is corrected step by step on the Finnish path | ![The Split the word game: long Finnish words are cut into their parts, and each part shows what it means](root-page/fi-split.gif) The Split the word game: long Finnish words are cut into their parts, and each part shows what it means |
 | ![The Spoken Finnish game: a written sentence is matched with how Finns say it, then a spoken word with its written form](root-page/fi-spoken.gif) The Spoken Finnish game: a written sentence is matched with how Finns say it, then a spoken word with its written form | ![The Finnish ending tuner changes the case endings of a noun and an adjective](root-page/fi-tuner.gif) The Finnish ending tuner changes the case endings of a noun and an adjective |
