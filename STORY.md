@@ -1,7 +1,7 @@
 # How CivicLang was built
 
 CivicLang prepares adults in Finland for the YKI language test and the citizenship test. It began as a
-study kit, and the course platform went from its first version to two live sites in under three weeks.
+study kit, and the course platform went from its first version to two deployed sites in a private beta in under three weeks.
 This page lists the main steps and the decisions behind them. The technical details are in [`docs/`](docs/).
 
 ## The steps
@@ -13,7 +13,7 @@ This page lists the main steps and the decisions behind them. The technical deta
 | 21 to 23 Nov | Research on adult learning, a new name, a second language (Finnish) on the same core, security work, a daily learning path in four phases | One shared core with languages as content packs, so every fix reaches both sites |
 | 24 to 26 Nov | A simulated learner took the whole course and a test-style exam; teacher, design and copyright reviews; code-first AI with hard limits | Measure before adding more; code does what it can, AI gets only the rest |
 | 27 to 30 Nov | Free trial, plan limits, access locks on every AI path, launch checklist | Each AI task has one job, one person and one budget |
-| 1 to 2 Dec | Both sites live; learner-data guard on every update; privacy scan on every build; reports for the owner | An update may add data, never lose or mix it |
+| 1 to 2 Dec | Both sites deployed (private beta); learner-data guard on every update; privacy scan on every build; reports for the owner | An update may add data, never lose or mix it |
 | 2 to 3 Dec | Inkwell, the owner studio: suggest, approve, publish and undo for every text, page and lesson | The owner runs the platform without touching code, and nothing is ever lost |
 | 3 Dec | Originality audit against other sites and fixes; own looks and icons; licenses listed on a sources page | Only original material; every outside tool is checked and cited |
 | 3 Dec | Inkwell for Mac: the same editor as a desktop app, with review before save and a locked backup before every save | Larger edits are made and checked on the owner's computer; going live stays one separate step |
@@ -31,6 +31,6 @@ This page lists the main steps and the decisions behind them. The technical deta
 
 ## Where it stands
 
-Two sites are live: Swedish and Finnish, each with a course from the first lesson to test level, citizenship
+Two sites are deployed in a private beta: Swedish and Finnish, each with a course from the first lesson to test level, citizenship
 test practice, games and visual tools, an owner studio online and on the Mac, and owner reports. This repository shows the AI
 engineering parts as teaching versions; the product code and the course stay private.

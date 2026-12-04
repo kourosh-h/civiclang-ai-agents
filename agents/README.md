@@ -1,15 +1,16 @@
 # Agents
 
-Five agents, each with one job. The helper agent is code you can run. The four reviewer agents are briefs:
-the exact instructions given to a model, with a short example of the output on invented material.
+One agent and four agent briefs, each with one job. The helper agent is code you can run. The four agent briefs
+have no code of their own: each is the exact instructions given to a model, with a short example of the output
+on invented material.
 
-| Agent | Type | Job | Read |
+| Name | Type | Job | Read |
 |---|---|---|---|
 | [helper-agent](helper-agent/) | Python package: RAG + MCP server + capped agent loop | Answer learners' questions from the course, with sources, mostly without AI | [README](helper-agent/README.md), [plain-English version](helper-agent/docs/how-it-works.md) |
-| [teacher-reviewer](teacher-reviewer/) | Brief | Judge whether a course teaches well | [BRIEF.md](teacher-reviewer/BRIEF.md) |
-| [design-reviewer](design-reviewer/) | Brief | Check every page on phone and desktop, compare two sites | [BRIEF.md](design-reviewer/BRIEF.md) |
-| [originality-reviewer](originality-reviewer/) | Brief | Find anything too close to someone else's work | [BRIEF.md](originality-reviewer/BRIEF.md) |
-| [fact-checker](fact-checker/) | Brief + method | Check every factual statement against a source | [BRIEF.md](fact-checker/BRIEF.md) |
+| [teacher-reviewer](teacher-reviewer/) | Agent brief | Judge whether a course teaches well | [BRIEF.md](teacher-reviewer/BRIEF.md) |
+| [design-reviewer](design-reviewer/) | Agent brief | Check every page on phone and desktop, compare two sites | [BRIEF.md](design-reviewer/BRIEF.md) |
+| [originality-reviewer](originality-reviewer/) | Agent brief | Find anything too close to someone else's work | [BRIEF.md](originality-reviewer/BRIEF.md) |
+| [fact-checker](fact-checker/) | Agent brief + method | Check every factual statement against a source | [BRIEF.md](fact-checker/BRIEF.md) |
 
 ## The shape every brief follows
 

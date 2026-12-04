@@ -2,7 +2,7 @@
 
 ## The short version
 
-CivicLang is one platform with two live sites (Swedish and Finnish). The platform is split into parts that
+CivicLang is one platform with two sites (Swedish and Finnish), deployed in a private beta. The platform is split into parts that
 never mix, and AI sits at the edge of it, not in the middle. In other words, the product works fully with
 AI switched off. AI adds feedback and convenience on top.
 

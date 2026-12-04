@@ -2,7 +2,7 @@
 
 ## What this repository does not contain
 
-The CivicLang platform is live and will be offered to other course owners. For this reason its working
+The CivicLang platform is deployed in a private beta and will be offered to other course owners. For this reason its working
 parts stay private. This repository contains **none** of the following:
 
 - site code, engines, games, visual tools or the owner studio code;
@@ -16,7 +16,7 @@ parts stay private. This repository contains **none** of the following:
 - private notes, working logs, prompts or messages from the project's own work.
 
 The guards in [`guards/`](guards/) are teaching versions with example data. The helper agent ships with an
-invented demo course. Screenshots come from a local preview build with made-up learners.
+invented demo course. Screenshots come from the current site code run locally, with made-up learners.
 
 ## How this was checked
 
