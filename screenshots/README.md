@@ -2,7 +2,7 @@
 
 Pictures and short clips of the Swedish site, all taken on 4 Dec 2026 from the current site code (the version in
 the private beta), run on a local computer with made-up learners, made-up numbers and the owner shown as
-`Owner1`. The connector address on the My AI pages is blurred, and the trial notes are hidden. The pictures in
+`Owner1`; the learner is Mira. The connector address on the My AI pages is blurred, and the trial notes are hidden. The pictures in
 `root-page/` are the ones shown on the root page itself. Desktop pictures are 1280 × 800, tablet 820 × 1180 and phone 390 × 844 (saved at
 double size), all as WebP. The clips are GIFs, 640 px wide.
 
@@ -14,9 +14,9 @@ double size), all as WebP. The clips are GIFs, 640 px wide.
 | `phone/` | Root page, Today, course, games, one lesson, My AI, word order machine in question mode, word families |
 | `my-ai/` | The learner's own AI, 1280 × 800, from a local copy of the site code with a demo learner and demo AI answers: the three ways in (own chat, own key with the cost warning, connector), the pop-up when an AI task starts, the two steps with the answer pasted back, the My sentences result (built-in checker first, then the checked AI answer, the sentence taken apart, new words), and Ask AI teacher |
 | `inkwell/` | Editing words right on a page, LaTeX paste and conversion, lesson and citizenship editors, site pages, root page texts, change tracking with suggestions and undo, team and roles, import, course plan |
-| `inkwell-mac/` | The Inkwell Mac app 1.0.0 on a test copy of the sites, 1440 × 900: choose a site, a page as texts with the My AI panel (demo answer), review before save, saved with a locked backup, history, search, settings |
+| `inkwell-mac/` | The Inkwell Mac app 1.1.0 on a test copy of the sites, 1440 × 900: choose a site (Swedish, Finnish or the root site), a page as texts with the My AI panel (demo answer), review before save, saved with a locked backup, history, search, settings, the root site's front page |
 | `owner/` | Owner dashboard, visitor numbers, reports and bookkeeping, trial codes |
-| `root-page/` | The pictures and clips shown on the root page, 900 × 560 (clips as 640 px GIFs): Ask AI with the learner's own AI, the grammar test, a text learned by heart in five steps, model texts, a reading tip as a worked example, the free writing check, and the Finnish games Split the word and Spoken Finnish |
+| `root-page/` | Every picture and clip shown on the root page today (40; clips as 640 px GIFs): Today, citizenship practice, My AI, the built-in checker, word order, grammar, word families, games, model texts, tips, memorizing, the writing check, and pages in many of the site's looks, on both paths |
 | `clips/` | My sentences with My AI (write, check, send to your own AI, paste back, result), root page, Today page, editing words in Inkwell, course, one lesson, word order machine, verb group machine and grammar tuner in use |
 
 The looks are mixed across the pages on purpose, so each look can be seen on more than one kind of page.
@@ -73,12 +73,21 @@ the site code with a demo learner; the AI answers are written for the demo and p
 | ![Word families](desktop/word-families.webp) Word families | ![Grammar](desktop/grammar.webp) Grammar topics |
 | ![My AI](desktop/my-ai.webp) My AI | ![Inkwell studio](desktop/inkwell-studio.webp) Inkwell owner studio |
 
+**More pages:**
+
+| | |
+|---|---|
+| ![Verb group machine](desktop/verb-machine.webp) Verb group machine | ![Grammar tuner](desktop/grammar-tuner.webp) Grammar tuner |
+| ![How to use My AI](desktop/my-ai-guide.webp) How to use My AI, step by step | ![The root page](themes/root-page-cypress-cream.webp) The root page, civiclang.com |
+| ![Visitor numbers](owner/visitor-numbers.webp) Owner: visitor numbers | ![Trial codes](owner/trial-codes.webp) Owner: trial codes |
+
 **Tablet and phone:**
 
 | | | | |
 |---|---|---|---|
 | ![Word order on a tablet](tablet/word-order.webp) | ![Lesson on a tablet](tablet/lesson.webp) | ![Games on a phone](phone/games.webp) | ![My AI on a phone](phone/my-ai.webp) |
 | ![Today on a phone](phone/today.webp) | ![Course on a phone](phone/course.webp) | ![Lesson on a phone](phone/lesson.webp) | ![Word order question on a phone](phone/word-order-question.webp) |
+| ![The root page on a phone](phone/root-page.webp) | ![Word families on a phone](phone/word-families.webp) | ![Inkwell on a tablet](tablet/inkwell-studio.webp) | |
 
 **Owner pages:**
 
@@ -98,18 +107,41 @@ the site code with a demo learner; the AI answers are written for the demo and p
 | ![Import](inkwell/import.webp) Import Word, LaTeX, Markdown or text | ![Course plan](inkwell/course-plan.webp) Course plan |
 | ![Site designer](desktop/inkwell-designer.webp) Site designer: menu, pages, sections | ![Studio home](desktop/inkwell-studio.webp) Studio home and search |
 
-**New on the root page** (4 Dec 2026): what each part of the course looks like, in pictures and short clips.
+**On the root page** (civiclang.com, 4 Dec 2026): the pictures and clips the root page shows, so a visitor sees
+each part of the course before choosing a path.
+
+In motion:
 
 | | |
 |---|---|
-| ![A text learned by heart in five steps](root-page/sv-memorize.gif) A text learned by heart in five steps: read, gaps, first letters, from the English, write | ![A reading tip as a worked example](root-page/sv-tips.gif) A reading tip as a worked example: the key word, the answer, the paraphrase and the traps |
-| ![A writing task with the free check](root-page/sv-writing.gif) A writing task, then the free check marks the text and lists the common slips | ![The grammar test](root-page/sv-gtest.gif) The grammar test with three chosen grammar points |
-| ![Model texts](root-page/sv-models.webp) Model texts by kind, topic and reason for writing | ![Ask AI](root-page/ai-ask.webp) Ask AI on the learner's own AI: ska or kommer att |
-| ![Split the word](root-page/fi-split.gif) Finnish path: Split the word, long words cut into their parts | ![Spoken Finnish](root-page/fi-spoken.gif) Finnish path: Spoken Finnish, written and spoken forms matched |
-| ![Finnish grammar test](root-page/fi-gtest.webp) Finnish path: the grammar test | ![Finnish text to learn by heart](root-page/fi-memorize.webp) Finnish path: a text to learn by heart, with gaps |
-| ![Finnish writing check](root-page/fi-writing.webp) Finnish path: the free writing check | |
+| ![The Finnish word family of työ is scrolled through its words and forms](root-page/fi-family.gif) The Finnish word family of työ is scrolled through its words and forms | ![The word order race game on the Finnish path](root-page/fi-game.gif) The word order race game on the Finnish path |
+| ![A mixed English and Finnish sentence is corrected step by step on the Finnish path](root-page/fi-sentences.gif) A mixed English and Finnish sentence is corrected step by step on the Finnish path | ![The Split the word game: long Finnish words are cut into their parts, and each part shows what it means](root-page/fi-split.gif) The Split the word game: long Finnish words are cut into their parts, and each part shows what it means |
+| ![The Spoken Finnish game: a written sentence is matched with how Finns say it, then a spoken word with its written form](root-page/fi-spoken.gif) The Spoken Finnish game: a written sentence is matched with how Finns say it, then a spoken word with its written form | ![The Finnish ending tuner changes the case endings of a noun and an adjective](root-page/fi-tuner.gif) The Finnish ending tuner changes the case endings of a noun and an adjective |
+| ![The games page changes through several looks](root-page/looks.gif) The games page changes through several looks | ![Citizenship practice test: questions are answered with English help shown](root-page/sv-citizen.gif) Citizenship practice test: questions are answered with English help shown |
+| ![The word family of jobba is scrolled through all its forms and examples](root-page/sv-family.gif) The word family of jobba is scrolled through all its forms and examples | ![The word order race game: Swedish sentences are built from word tiles](root-page/sv-game.gif) The word order race game: Swedish sentences are built from word tiles |
+| ![A grammar rule page with pictures, examples and drills](root-page/sv-grammar.gif) A grammar rule page with pictures, examples and drills | ![The grammar test page with three chosen grammar points, then the first question of the test](root-page/sv-gtest.gif) The grammar test page with three chosen grammar points, then the first question of the test |
+| ![A text is learned by heart in five steps: read, gaps, first letters, from the English, and write](root-page/sv-memorize.gif) A text is learned by heart in five steps: read, gaps, first letters, from the English, and write | ![The word order machine: the sentence changes when inte, alltid or a question is chosen](root-page/sv-order.gif) The word order machine: the sentence changes when inte, alltid or a question is chosen |
+| ![A mixed English and Swedish sentence is checked step by step, then explained by the learner's own AI](root-page/sv-sentences.gif) A mixed English and Swedish sentence is checked step by step, then explained by the learner's own AI | ![A reading tip as a worked example: the key word in the question lights up, then the answer, the paraphrase and the traps in the text](root-page/sv-tips.gif) A reading tip as a worked example: the key word in the question lights up, then the answer, the paraphrase and the traps in the text |
+| ![The Today page shows the YKI and citizenship test dates, and the citizenship question of the day is answered](root-page/sv-today.gif) The Today page shows the YKI and citizenship test dates, and the citizenship question of the day is answered | ![The grammar tuner changes a Swedish sentence as the noun, adjective and number are chosen](root-page/sv-tuner.gif) The grammar tuner changes a Swedish sentence as the noun, adjective and number are chosen |
+| ![A writing task with its content points is answered, then the free check marks the text and lists the common slips](root-page/sv-writing.gif) A writing task with its content points is answered, then the free check marks the text and lists the common slips |  |
 
-**Inkwell for Mac** (version 1.0.0; a test copy of the sites, invented edits and a demo AI answer). The same
+Pictures, in several of the site's looks:
+
+| | |
+|---|---|
+| ![Ask AI explains when to use ska and when kommer att, using the learner's own AI](root-page/ai-ask.webp) Ask AI explains when to use ska and when kommer att, using the learner's own AI | ![The pop-up for an AI task: send the prompt to your own AI chat, then paste the answer back](root-page/ai-popup.webp) The pop-up for an AI task: send the prompt to your own AI chat, then paste the answer back |
+| ![My sentences shows the Swedish sentence and the explanation from the learner's own AI](root-page/ai-result.webp) My sentences shows the Swedish sentence and the explanation from the learner's own AI | ![The My AI page, where the learner chooses how AI tasks run](root-page/ai-ways.webp) The My AI page, where the learner chooses how AI tasks run |
+| ![The built-in checker shows each step of the correction of a mixed sentence](root-page/checker.webp) The built-in checker shows each step of the correction of a mixed sentence | ![The Finnish grammar test with chosen points such as the negative verb and minulla on](root-page/fi-gtest.webp) The Finnish grammar test with chosen points such as the negative verb and minulla on |
+| ![Texts to learn by heart in the Terminal window blue look](root-page/fi-memorize-console.webp) Texts to learn by heart in the Terminal window blue look | ![A Finnish text to learn by heart, with some words hidden as gaps](root-page/fi-memorize.webp) A Finnish text to learn by heart, with some words hidden as gaps |
+| ![A Finnish model answer in the Marked page look](root-page/fi-model-page.webp) A Finnish model answer in the Marked page look | ![The picture dictionary in the Midnight gold look](root-page/fi-pictures-midnight.webp) The picture dictionary in the Midnight gold look |
+| ![The verb type machine in the Terminal window green look](root-page/fi-verbs-console-green.webp) The verb type machine in the Terminal window green look | ![The visual tools page in the Fjord look](root-page/fi-visual-fjord.webp) The visual tools page in the Fjord look |
+| ![The free writing check on the Finnish path, with the list of common slips](root-page/fi-writing.webp) The free writing check on the Finnish path, with the list of common slips | ![The citizenship test page in the Wine and brass look](root-page/sv-citizenship-wine.webp) The citizenship test page in the Wine and brass look |
+| ![The games page in the Aurora launch look, with northern-light colours](root-page/sv-games-aurora.webp) The games page in the Aurora launch look, with northern-light colours | ![The grammar rules page in the Night terminal look](root-page/sv-grammar-greenscreen.webp) The grammar rules page in the Night terminal look |
+| ![A model text for a formal feedback message in the Cypress look](root-page/sv-model-cypress-night.webp) A model text for a formal feedback message in the Cypress look | ![A model text for an informal message, with reusable phrases highlighted](root-page/sv-model-cypress.webp) A model text for an informal message, with reusable phrases highlighted |
+| ![Model texts listed by kind, with filters for the topic and the reason for writing](root-page/sv-models.webp) Model texts listed by kind, with filters for the topic and the reason for writing | ![The practice tests page in the Coral sunrise look](root-page/sv-tests-coral.webp) The practice tests page in the Coral sunrise look |
+| ![The exam tips page in the Pomegranate look](root-page/sv-tips-pomegranate.webp) The exam tips page in the Pomegranate look |  |
+
+**Inkwell for Mac** (version 1.1.0; a test copy of the sites, invented edits and a demo AI answer). The same
 editor as a desktop app: it edits the course and page files on the Mac, keeps a locked backup before every
 save, and never puts anything online. Features and rules are in [`docs/11-inkwell.md`](../docs/11-inkwell.md).
 
@@ -118,4 +150,4 @@ save, and never puts anything online. Features and rules are in [`docs/11-inkwel
 | ![Choose a site](inkwell-mac/choose-a-site.webp) Choose a site: only course files and site pages open | ![Edit texts with My AI](inkwell-mac/edit-texts-with-my-ai.webp) A page as a list of its texts, with the My AI panel |
 | ![Review before save](inkwell-mac/review-before-save.webp) Review before save: every change, old and new | ![Saved with a locked backup](inkwell-mac/saved-with-locked-backup.webp) Saved, with a locked backup first |
 | ![History and backups](inkwell-mac/history-and-backups.webp) History: open, compare or use an earlier version | ![Search everything](inkwell-mac/search-everything.webp) One search over every lesson, word and page |
-| ![Settings](inkwell-mac/settings.webp) Settings: folders, and My AI by Mac login, own key or off | |
+| ![Settings](inkwell-mac/settings.webp) Settings: folders, and My AI by Mac login, own key or off | ![The root site](inkwell-mac/root-site-pages.webp) New in 1.1.0: the root site, civiclang.com, with its front page as texts |

@@ -3,7 +3,7 @@
 **Start here**
 - Agent code: [`agent.py`](agents/helper-agent/src/helper_agent/agent.py), [`retrieval.py`](agents/helper-agent/src/helper_agent/retrieval.py), [`guard.py`](agents/helper-agent/src/helper_agent/guard.py) and the [MCP server](agents/helper-agent/src/helper_agent/mcp_server.py) in [`agents/helper-agent/`](agents/helper-agent/).
 - Evals: the [retrieval eval](agents/helper-agent/evals/) and the [AI lock eval set](guards/ai-lock/), both gated in CI; run them as shown in [Running the tests](#running-the-tests).
-- Pictures of the product: [`screenshots/README.md`](screenshots/README.md).
+- Screenshots and videos of the product: [**all pictures and clips**](screenshots/README.md), with a preview [below](#screenshots).
 
 CivicLang is a web platform that prepares adults in Finland for the YKI language test and the citizenship
 test. Two sites are deployed in a private beta, one for Swedish and one for Finnish. This repository shows the AI engineering of the
@@ -67,8 +67,15 @@ of their own.
 
 ## Screenshots
 
-About 85 pictures and short clips of the site, taken from the current version (three looks, desktop, tablet,
-phone, My AI, Inkwell online and on the Mac, owner pages, and the pictures on the root page) are on their own page: [`screenshots/README.md`](screenshots/README.md).
+A few pictures and clips from the current version of the site, with made-up learners. **All of them (about 85),
+by page and device, are on [the screenshots page](screenshots/README.md).**
+
+| | |
+|---|---|
+| ![My sentences with My AI, in motion](screenshots/clips/my-sentences-with-my-ai.gif) My sentences with the learner's own AI | ![The root page, in motion](screenshots/clips/root-page-cypress-cream.gif) The root page |
+| ![A text learned by heart in five steps](screenshots/root-page/sv-memorize.gif) A text learned by heart in five steps | ![Editing words in Inkwell, in motion](screenshots/clips/inkwell-edit-words.gif) Inkwell: edit any text right on the page |
+| ![Course](screenshots/desktop/course.webp) The course | ![Inkwell studio](screenshots/desktop/inkwell-studio.webp) Inkwell owner studio |
+| ![Visual tools](screenshots/themes/visual-tools-cypress-cream.webp) Visual tools | ![Owner dashboard](screenshots/owner/owner-dashboard.webp) Owner dashboard |
 
 ## Files
 
@@ -136,7 +143,7 @@ The versions below are the ones the tests and the pictures were made with on 3 D
 | Retrieval | BM25, written in this repository | no library |
 | CI | GitHub Actions: `actions/checkout`, `actions/setup-python`, `actions/setup-node` | v4, v5, v4 |
 | Diagrams | Mermaid, as rendered by GitHub | - |
-| Inkwell for Mac | Swift with AppKit and WebKit; macOS 13 or newer | Swift 5, app 1.0.0 |
+| Inkwell for Mac | Swift with AppKit and WebKit; macOS 13 or newer | Swift 5, app 1.1.0 |
 | AI filter and site safety tests | Node.js test runner (`node --test`), no packages | 22.23.5 (CI 22) |
 | Screenshots | Node.js, Playwright with Chromium, Pillow, FFmpeg | 22.23.5, 1.63.0, 13.0.0, 6.1.1 |
 

@@ -39,10 +39,10 @@ A teaching version of the suggest and publish flow, with tests, is in
 
 ## Inkwell for Mac: features
 
-Version 1.0.0, for macOS 13 or newer on Apple silicon and Intel Macs.
+Version 1.1.0, for macOS 13 or newer on Apple silicon and Intel Macs.
 
-- **Pick a site, then a file.** The app opens the Swedish or Finnish site folder and lists its course files
-  and site pages, with a filter.
+- **Pick a site, then a file.** The app opens the Swedish or Finnish site folder, or the root site
+  (civiclang.com, its pages only, new in 1.1.0), and lists its course files and site pages, with a filter.
 - **Texts, not code.** A page opens as a list of its texts in page order (headings, paragraphs, links,
   search-result texts, screen-reader labels). Tags, links and layout stay exactly as they are. A course file
   opens as a form. Preview and source views are one click away.
