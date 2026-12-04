@@ -192,6 +192,6 @@ The third-party packages and their licenses are in `THIRD-PARTY-LICENSES.md`.
 
 View only, all rights reserved. See `LICENSE`.
 
-## Author
+## Documentation
 
-Kourosh Hasheminejad
+The documentation in this repository was written with Claude (Anthropic).
