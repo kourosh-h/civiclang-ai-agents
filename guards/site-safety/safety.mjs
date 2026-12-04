@@ -9,7 +9,7 @@
 //   PersonCheck      a robot check now and then for signed-in users, only when a main page opens
 //   sealText         owner data (reports) locked with AES-GCM before it goes to storage
 //
-// The words, names, limits and messages below are invented for this example. They are not the ones any live app uses.
+// The words, crawler names and messages below are examples, and the numbers are sample settings. They are not a live app's rule list.
 // Learners only ever see calm, plain messages; the messages never explain how a check works.
 
 export const CONFIG = {
@@ -28,7 +28,7 @@ export const MESSAGES = {
   cap: 'Your monthly cap for your own AI key is reached. You can change the cap on the My AI page.',
   capWarning: 'This cap is only our attempt to limit the cost. Before you use your key here, set a spending limit for it with your AI company. We are not responsible for charges if you do not.',
   person: 'Please confirm that you are a person first. Open a main page to see the short check.',
-  failed: 'The check did not pass, so this device was signed out to keep your account safe. Log in again to go on.',
+  failed: 'This device was signed out because the check was not passed. Please log in again.',
   bot: 'Automated access to this site is not allowed.',
 };
 

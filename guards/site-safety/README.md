@@ -13,8 +13,8 @@ of the learner's own key, outside bots, signed-in scripts, and the owner's data.
 | `PersonCheck`, `calmPage` | a robot check now and then for signed-in users: at a random moment inside a span the owner sets, only when a main page opens (never inside a quiz, a test or the exam), sooner after unusual use; a failed check signs the device out; a check skipped for long stops the API for that account |
 | `sealText`, `openText` | owner data (reports) locked with AES-GCM before it goes to storage; plain copies from before still open |
 
-All words, crawler names, limits and messages here are invented for this example. They are not the rules of any
-live app. The offensive words are placeholders.
+The words, crawler names and messages here are examples, and the numbers are sample settings. They are not the
+rule list of any live app. The offensive words are placeholders.
 
 ## Run
 

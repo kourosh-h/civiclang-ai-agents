@@ -8,11 +8,14 @@ A course helper for adults learning Swedish for the Finnish YKI test. It answers
 - **Hard limits everywhere.** Input size, context size, tool rounds, output tokens, cost per question and cost per day are all enforced in code, before the call is made.
 
 ```
-$ civiclang-helper ask "check: Idag jag går till jobbet."
+$ civiclang-helper ask "check: På lördag vi spelar fotboll."
 Found by the course checker:
-- After a time word the verb must come before the subject. Fix: I dag går jag till jobbet.
+- The time phrase comes first, so the verb comes next and the subject after it. Fix: På lördag spelar vi fotboll.
+
 Sources: Grammar rule G01 [rule:G01]
-[code · tools: check_sentence · cost $0]
+Note: This check is rule-based and catches common patterns only. No findings does not prove the sentence is correct.
+
+[code · tools: check_sentence · tokens in/out 0/0 · cost $0]
 ```
 
 ## Architecture

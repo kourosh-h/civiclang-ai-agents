@@ -26,7 +26,7 @@ in this way it can answer, summarize, rewrite or plan.
 **Why it matters.** It is flexible, however it is also slow and costly compared with plain code, and it can
 be wrong with full confidence. Thus it should do only the part of a job that needs it.
 
-**Example.** CivicLang uses a small, cheap model for short feedback on a learner's sentence. Looking up what a
+**Example.** In CivicLang, feedback on a learner's free text comes from the learner's own AI. Looking up what a
 word means is done by code, since the answer is already in the word list.
 
 ## Agent

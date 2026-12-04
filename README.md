@@ -215,7 +215,6 @@ The versions below are the ones the tests and the pictures were made with on 3 D
 | Inkwell for Mac | Swift with AppKit and WebKit; macOS 13 or newer | Swift 5, app 1.0.0 |
 | AI filter and site safety tests | Node.js test runner (`node --test`), no packages | 22.23.5 (CI 22) |
 | Screenshots | Node.js, Playwright with Chromium, Pillow, FFmpeg | 22.23.5, 1.63.0, 13.0.0, 6.1.1 |
-| Documentation | Claude Opus 5.5 | 5.5 |
 
 The runtime, framework, database and hosting versions of the live sites are left out on purpose, since a
 version list of a live system tells an attacker which known issues to try.
@@ -265,7 +264,3 @@ View only, all rights reserved. See `LICENSE`.
 ## Author
 
 Kourosh Hasheminejad
-
-## Documentation
-
-The documentation in this repository was written with Claude Opus 5.5 (Anthropic) and reviewed by the author.

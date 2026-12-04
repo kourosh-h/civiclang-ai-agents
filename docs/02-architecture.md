@@ -46,7 +46,7 @@ answer?*
 | Is this word order wrong? | Code (rule patterns, a spell checker plug-in) | Common mistakes follow patterns |
 | Which lesson teaches this? | Code (search) | The course map is data |
 | Exam facts | Code (curated facts with sources and a checked date) | Facts must not be invented |
-| Feedback on a free text | Small model, locked task | Needs judgment about meaning |
+| Feedback on a free text | The learner's own AI, locked task | Needs judgment about meaning |
 | A spoken answer turned into text | Browser speech recognition | Stays on the learner's device |
 | Reading a photo of a book page | Model, on the learner's own AI account | Needs vision; the learner pays their own usage |
 

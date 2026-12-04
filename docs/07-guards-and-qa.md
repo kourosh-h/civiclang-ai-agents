@@ -6,7 +6,7 @@ A rule that lives only in a prompt or in a person's memory will be broken one da
 build stops the build. Thus CivicLang keeps its most important rules as code that runs on every test and
 every deploy.
 
-## The three guards
+## The guards
 
 | Guard | Protects | How it works (in general terms) | Teaching version |
 |---|---|---|---|
@@ -16,7 +16,7 @@ every deploy.
 | **Site safety** | Around the AI tasks | Offensive texts blocked with warnings and a lock after three (owner reviews, nothing deleted by itself), own-key monthly cost cap on the device, AI crawlers refused, random person checks only on calm pages, owner reports sealed | [`guards/site-safety`](../guards/site-safety/) |
 | **AI filter** | Every AI path, in and out | Data-pull requests refused, prompt role lock and cap, answer shape check, tool calls scoped to the caller, secrets masked | [`guards/ai-filter`](../guards/ai-filter/) |
 
-The teaching versions use invented rules and data. They show the method, not the real lists.
+The teaching versions use example rules and data. They show the method, not the real lists.
 
 ### A rule about guards
 

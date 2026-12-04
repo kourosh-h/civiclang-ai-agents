@@ -36,7 +36,7 @@ rules = [
          "PLACE 1 + VERB + SUBJECT + REST",
          [("På lördag spelar vi fotboll.", "On Saturday we play football."),
           ("Efter lunchen läser hon en bok.", "After lunch she reads a book.")],
-         [("På lördag vi spelar fotboll.", "På lördag spelar vi fotboll.", "The time word takes place one, so the verb comes next.")]),
+         [("På lördag vi spelar fotboll.", "På lördag spelar vi fotboll.", "The time phrase comes first, so the verb comes next and the subject after it.")]),
     rule("G14", "Frågor med ja eller nej", "Yes/no questions",
          "Questions are part of every conversation task.",
          "A yes/no question starts with the verb, and the subject comes right after it.",
@@ -239,7 +239,7 @@ course = {
             {"id": "reg", "title": "Writing skill: formal or informal", "lines": ["Du or ni follows the reader."]}]},
     ],
     "mistakes": [
-        ["word order", "Sedan vi åkte till stranden.", "Sedan åkte vi till stranden.", "A linking word at the start takes place one."],
+        ["word order", "Sedan vi åkte till stranden.", "Sedan åkte vi till stranden.", "When a linking word like sedan comes first, the verb comes next."],
         ["negation", "Jag vet att det är inte lätt.", "Jag vet att det inte är lätt.", "In an att-clause inte comes before the verb."],
         ["prepositions", "Jag bor här sedan två år.", "Jag har bott här i två år.", "The perfect and i for a period up to now."],
     ],

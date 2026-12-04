@@ -363,7 +363,7 @@
     [
      "På lördag vi spelar fotboll.",
      "På lördag spelar vi fotboll.",
-     "The time word takes place one, so the verb comes next."
+     "The time phrase comes first, so the verb comes next and the subject after it."
     ]
    ]
   },
@@ -1000,7 +1000,7 @@
    "word order",
    "Sedan vi åkte till stranden.",
    "Sedan åkte vi till stranden.",
-   "A linking word at the start takes place one."
+   "When a linking word like sedan comes first, the verb comes next."
   ],
   [
    "negation",
