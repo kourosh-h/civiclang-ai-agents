@@ -194,4 +194,4 @@ View only, all rights reserved. See `LICENSE`.
 
 ## Documentation
 
-The documentation in this repository was written with Claude (Anthropic).
+Documentation was done using Claude.
